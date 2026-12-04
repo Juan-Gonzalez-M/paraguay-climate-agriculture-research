@@ -1,0 +1,5 @@
+"role","file","rows","sha256"
+"mag","data/derived/mag_soy_department.csv",612,"420442f8b785f3fbf7cc349a51a48a3c998c2e459486556013516cbd63cafb62"
+"chirps","data/derived/chirps_precipitation_dec_feb.csv",2466,"f461a250e78f882d7a718782be66a0fa0ed1c2efc25fce07b2453770fb8a0462"
+"modis","data/derived/modis_ndvi_nov_jan.csv",1404,"da327c74ecf53cc3f632e37fe450074b293d1fa37cb3c8965a0aae7fdace4fb9"
+"calendar","data/derived/calendar_soy_zafra.csv",2,"c609156f1843bd2833e00cf6a689b0d1b5c229b8f2ca6a948b7b0f43e052baba"

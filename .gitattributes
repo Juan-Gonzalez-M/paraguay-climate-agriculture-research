@@ -1,0 +1,8 @@
+# Keep LF line endings on every platform.
+* text=auto eol=lf
+# Files checked by SHA-256 (data/MANIFEST.csv, results/PARITY.json and the
+# script hashes of the research record): never convert line endings.
+projects/*/data/derived/*.csv -text
+projects/*/data/MANIFEST.csv -text
+projects/*/results/**/*.csv -text
+projects/*/code/*.R -text

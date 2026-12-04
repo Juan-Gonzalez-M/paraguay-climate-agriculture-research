@@ -1,0 +1,4 @@
+"contract","mean_gross_payout_train","budget_scale","target_mean_payout","max_normalized_payout"
+"rain_dec_feb",10,1,10,30
+"ndvi_nov_jan",10,1,10,30
+"combined_15_15",10,1,10,30

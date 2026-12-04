@@ -1,0 +1,9 @@
+"level","season_label","inbound_yield_common_factor","all_cells_flag_1","mark","n_dept_season","advantage_contribution_pp","share_of_advantage_pct"
+"season","2018/19",TRUE,FALSE,"inbound_common_factor",11,0.0915465903214886,11.8331980363332
+"season","2021/22",FALSE,FALSE,"rest",11,0,0
+"season","2022/23",TRUE,FALSE,"inbound_common_factor",11,0.366294466484229,47.3467656883718
+"season","2024/25",FALSE,TRUE,"flag_1",11,0.315800946314654,40.820036275295
+"mark","2018/19; 2022/23",,,"inbound_common_factor",22,0.457841056805718,59.179963724705
+"mark","2024/25",,,"flag_1",11,0.315800946314654,40.820036275295
+"mark","2021/22",,,"rest",11,0,0
+"total","2018/19; 2021/22; 2022/23; 2024/25",,,"all",44,0.773642003120372,100

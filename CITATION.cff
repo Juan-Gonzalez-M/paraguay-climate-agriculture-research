@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below. The research is preliminary and in progress. The repository holds two projects with code: project 10 (drought, heat and departmental soybean yields) and project 42 (index insurance for Paraguayan soybean); to cite one project, use its entry under references. The MIT licence covers the code; derived data remain subject to their publishers' terms (see DATA_SOURCES.md)."
+title: "Paraguay climate and agriculture research: preliminary and exploratory work"
+type: software
+authors:
+  - family-names: "Gonzalez Masulli"
+    given-names: "Juan Manuel"
+repository-code: "https://github.com/Juan-Gonzalez-M/paraguay-climate-agriculture-research"
+version: 1.0.3
+date-released: 2026-12-04
+license: MIT
+keywords:
+  - Paraguay
+  - soybean yields
+  - drought
+  - SPEI
+  - out-of-sample validation
+  - index insurance
+  - CHIRPS
+  - MODIS NDVI
+references:
+  - type: software
+    title: "Drought, heat and departmental soybean yields in Paraguay (project 10)"
+    authors:
+      - family-names: "Gonzalez Masulli"
+        given-names: "Juan Manuel"
+    repository-code: "https://github.com/Juan-Gonzalez-M/paraguay-climate-agriculture-research/tree/main/projects/10-soybean-drought-yield"
+    version: 1.0.0
+    license: MIT
+  - type: software
+    title: "Rain, Vegetation, or Both? What a Backtest of Parametric Index Contracts Can Distinguish for Paraguayan Soybean (project 42)"
+    authors:
+      - family-names: "Gonzalez Masulli"
+        given-names: "Juan Manuel"
+    repository-code: "https://github.com/Juan-Gonzalez-M/paraguay-climate-agriculture-research/tree/main/projects/42-agri-index-insurance"
+    version: 1.1.0
+    date-released: 2026-11-29
+    license: MIT
+    notes: "Version 1.0.0 was released in its own repository, https://github.com/Juan-Gonzalez-M/paraguay-agri-index-insurance."

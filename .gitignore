@@ -1,0 +1,8 @@
+.DS_Store
+._*
+__pycache__/
+*.log
+*.part
+projects/*/results/_runs/
+.audit/
+.venv/

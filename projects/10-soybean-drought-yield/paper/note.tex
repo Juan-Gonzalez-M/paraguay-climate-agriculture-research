@@ -1,0 +1,301 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{style/pubnote}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Drought, Heat and Soybean Yields in Paraguay: What the Departmental Data Can and Cannot Show},
+  pdfauthor={Juan Manuel Gonzalez Masulli},
+  pdfsubject={Soybean yields; drought; heat; Paraguay},
+  pdfkeywords={soybean yields, drought, SPEI, heat, panel data, out-of-sample validation, data quality, Paraguay},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\input{numbers.tex}
+\newcommand{\ci}[2]{[#1,\,#2]}
+\newcommand{\vOne}{December--February model}
+
+\renewcommand{\pubtitle}{Drought, Heat and Soybean Yields in Paraguay:\\[0.3ex] What the Departmental Data Can and Cannot Show}
+\renewcommand{\pubshorttitle}{Drought, heat and soybean yields in Paraguay}
+\renewcommand{\pubauthor}{Juan Manuel Gonzalez Masulli}
+\renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
+\renewcommand{\pubaffiliation}{Asunción, Paraguay}
+\renewcommand{\pubdate}{Preliminary Research Brief, November 2026}
+\renewcommand{\pubjel}{C23, C53, Q11, Q54}
+\renewcommand{\pubkeywords}{soybean yields; drought; SPEI; extreme heat; panel data; out-of-sample validation; data quality; Paraguay}
+\renewcommand{\pubdisclaimer}{The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.}
+
+\begin{document}
+\pubabstract{When Paraguay's soybean harvest falls short, drought is the first suspect, and official departmental yields seem the natural place to measure its toll. But how much can those data show? Drier December--February conditions go together with lower yields; comparing departments within the same season, however, the slope falls and its interval includes zero as well as associations of relevant size. The pooled slope is also sensitive to which seasons enter the sample, and the data cannot tell lost precision from a weaker association. A drought and heat model trained on earlier seasons lowers the retrospective prediction error, but the net gain rests on 2021/22, the only severe drought evaluated and also a break in the series; without it, the no-climate baseline has the lower aggregate error. These data show an association, not the effect of drought on yields.}
+\makepubcover
+
+\section{Question and main result}
+
+This Research Brief asks two questions of the official departmental data. How strongly are drought and extreme heat in the critical window of the main (\emph{zafra}) soybean season associated with departmental yields? And does that association, with coefficients estimated only on earlier seasons, reduce the error of a retrospective prediction of later seasons, given the climate observed during those seasons?
+
+Weather is a well-documented driver of crop yields. Yields of maize and soybean fall steeply once temperatures pass a threshold~\cite{schlenker2009}, climate trends over 1980--2008 are estimated to have reduced global maize and wheat production relative to a world without those trends~\cite{lobell2011}, and droughts and extreme heat have cut national cereal production across the world~\cite{lesk2016}. Satellite vegetation indices track yields within the season~\cite{johnson2014}, and both weather and satellite indices serve as triggers for index insurance~\cite{carter2017}. How much a short departmental panel for Paraguay can add to that evidence is the question here.
+
+The answer is a pooled association that attenuates with season fixed effects. The full panel shows a positive association between drier December--February conditions and lower yields, but its magnitude and precision depend on controls for common season-level variation and on the sample. Under some sample restrictions the pooled slope roughly halves and its interval includes zero, and the data cannot tell whether that reflects lost precision or a weaker association. The net retrospective prediction gain rests on one season. The design does not identify the effect of drought on yields.
+
+\section{Data}
+
+The panel covers \NObs{} department--seasons: \NDept{} departments and \NSeason{} seasons from \FirstSeason{} to \LastSeason. Yields and harvested area by department come from official departmental crop statistics. Two overlapping editions of the series repeat 2020/21--2024/25; copies are collapsed only when their values agree to six decimals (\NDupCollapsed{} copies, all identical). In several transitions between consecutive seasons the published departmental yields change in nearly the same proportion, as expected if the departmental breakdown follows fixed weights; in those seasons differences across departments carry little independent information, which limits what comparisons within a season can identify.
+
+On the climate side, drought is measured by SPEI-3~\cite{vicenteserrano2010} by department, computed by the author from satellite-based precipitation and Hargreaves evapotranspiration~\cite{hargreaves1985} with temperatures from a climate reanalysis.\footnote{Log-logistic distribution, reference period 1991--2020.} The same reanalysis, aggregated by department, gives heat and soil moisture: days with maximum temperature at or above 35\,°C, and soil moisture at 7--28 and 28--100\,cm. The heat-day series has fractional values (spatial averages of daily counts). As a reference, vegetation is measured by a satellite vegetation index (NDVI) by department (November--January mean), standardised over the 2000/01--2019/20 seasons. NDVI measures damage already done; it is a reference, not an exogenous shock.
+
+The sample is built ex post, so that all specifications share the same department--seasons. The code that builds the department climate aggregates from the original gridded data is not published, so the climate exposures cannot be rebuilt or checked from source.
+
+\section{Method}
+
+The main equation was fixed before estimation:
+\begin{equation}\label{eq:main}
+100\log y_{dc} = \alpha_d + \tau_d\,c + \beta_D \min(\mathrm{SPEI}_{dc},0) + \beta_W \max(\mathrm{SPEI}_{dc},0) + \beta_K\,\mathrm{HeatDays}_{dc} + \varepsilon_{dc},
+\end{equation}
+for department $d$ and season $c$, with department fixed effects and department-specific linear trends. It has no season effects: drought is largely common to the whole country, so season effects would absorb a substantial part of the variation of interest. The price is that the pooled slope combines variation common to all departments across the \NSeason{} seasons with residual departmental variation. Omitted nationwide shocks that coincide with drought can therefore contaminate $\beta_D$; the coefficients are associations, not causal effects. Standard errors are Driscoll--Kraay~\cite{driscoll1998} by season (one lag, normal critical value). With $G=\NSeason$ seasons the 95\% intervals are approximate, so as a small-$G$ sensitivity the results also report intervals with a Student $t$ critical value with $G-1$ degrees of freedom. A wild bootstrap by season was not run.
+
+Two climate windows are compared: December--February (February SPEI-3, the \vOne{}) and November--January (January SPEI-3, assumed to cover flowering and grain fill given the planting and harvest dates of a published crop calendar). December--February was kept as the main window by a written rule that compared the two windows on leave-one-season-out prediction error, a retrospective comparison. Each of the four steps of the main design (the equation, a threshold variant, the windows and the expanding window) was specified in writing before it was run, but in sequence, each after seeing the results of the previous one. The measurement screens of the official series, the season-deletion analysis and the differences regression came later, after those results were known; the 1\% threshold is descriptive and was not pre-specified. The declared main specification is the pooled equation~\eqref{eq:main}, without season effects; season fixed effects and area weighting are pre-specified checks.
+
+Two out-of-sample checks follow. \emph{Leave one season out} estimates without season $c$ and predicts $c$, so it trains on later seasons. The \emph{expanding window} estimates, for each target season from \ExpFirst{} to \ExpLast, on earlier seasons only and predicts with the target season's own observed climate, for departments with at least three training seasons. It is a retrospective evaluation, not a forecast made before the season. The baseline has department fixed effects and trends and no climate.
+
+\section{Results}
+
+The pooled equation gives the first answer. Each unit of December--February SPEI-3 below zero is associated with yields lower by \BDvOne{} (100 $\times$ log yield, about \BDvOnePct\%), with an approximate 95\% interval \ci{\BDvOnelo}{\BDvOnehi} (Table~\ref{tab:coef}); with \NSeason{} seasons this interval is exploratory. With season fixed effects, the pre-specified check, the same slope is smaller, \BDvOneFE{} \ci{\BDvOneFElo}{\BDvOneFEhi}, and its interval includes zero but also associations of relevant size (Table~\ref{tab:screens}). The November--January coefficient is similar, but estimated without 2021/22 its interval includes zero. The heat-day coefficient is negative in every specification of Table~\ref{tab:coef}, and none of its intervals excludes zero. Weighting by the previous season's area, a pre-specified check, the heat interval does exclude zero; this check and the intervals with a $t$ critical value are in Table~\ref{tab:screens}.
+
+\begin{table}[t]
+\caption{Drought and heat coefficients, \NObs{} department--seasons (\NObsNoTO{} without 2021/22)}
+\label{tab:coef}
+\small
+\begin{tabular}{lrcrc}
+\toprule
+Specification & Drought $\beta_D$ & 95\% interval & Heat $\beta_K$ (per day) & 95\% interval \\
+\midrule
+December--February SPEI-3 & \BDvOne & \ci{\BDvOnelo}{\BDvOnehi} & \BKvOne & \ci{\BKvOnelo}{\BKvOnehi} \\
+November--January SPEI-3 & \BDvThree & \ci{\BDvThreelo}{\BDvThreehi} & \BKvThree & \ci{\BKvThreelo}{\BKvThreehi} \\
+November--January, without 2021/22 & \BDvThreeNoTwentyOne & \ci{\BDvThreeNoTwentyOnelo}{\BDvThreeNoTwentyOnehi} & \BKvThreeNoTwentyOne & \ci{\BKvThreeNoTwentyOnelo}{\BKvThreeNoTwentyOnehi} \\
+Soil moisture instead of SPEI$^{a}$ & \BDsoil & \ci{\BDsoillo}{\BDsoilhi} & \BKsoil & \ci{\BKsoillo}{\BKsoilhi} \\
+NDVI reference$^{a}$ & \BDndvi & \ci{\BDndvilo}{\BDndvihi} & --- & \\
+\bottomrule
+\end{tabular}
+\tablenote{Equation~\eqref{eq:main}: 100 $\times$ log yield per unit of the negative part of the index, with department fixed effects and trends and no season effects. Approximate Driscoll--Kraay 95\% intervals by season. $^{a}$Per standard deviation below zero. Associations, not causal effects.}
+\end{table}
+
+That pooled association attenuates with season fixed effects. Adding them, so that only differences across departments within a season are used, reduces the December--February slope from \BDvOne{} to \BDvOneFE. The fall shows that the estimate is sensitive to season effects. It does not apportion the association between variation common to all departments and residual departmental variation, and the interval with season effects admits both zero and associations of relevant size. Without 2021/22 the pooled slope is \BDnoTwentyOne{}, and dropping the three drought episodes of the record (2008/09, 2011/12 and 2021/22) jointly it is \BDnoEpisodes{} (intervals in Table~\ref{tab:screens}). With season fixed effects, no single-season deletion gives an interval that excludes zero except dropping \FEdelExcl. Figure~\ref{fig:coef} summarises these and the measurement sensitivities below.
+
+\begin{figure}[t]
+\includegraphics{figures/fig_coef.pdf}
+\caption{December--February drought slope of equation~\eqref{eq:main} across samples, pooled (circles) and with season fixed effects (squares) where reported, with approximate 95\% Driscoll--Kraay intervals. Rows named after the publisher drop the destination season of each transition in which department ratios move together, keeping the origin (strict: relative range below $10^{-6}$; 1\%: below 1\%); ``partial'' drops, in nearly allocated transitions, only the departments that move together; ``yield or area'' uses the union of yield and area marks.}
+\label{fig:coef}
+\end{figure}
+
+Comparisons across departments rest on the departmental breakdown of the published series, so it helps to see how departmental yields change from one season to the next. For each pair of consecutive seasons, the diagnostic computes each department's yield ratio and the relative range of those ratios, (max $-$ min)/median (Figure~\ref{fig:mag}). In \NMarkedYieldWord{} of \NTransitions{} transitions the relative range across the departments observed in both seasons is below 1\%, and in \NExactYieldWord{} of them the ratios agree to numerical precision. The pattern is consistent with proportional allocation or projection; the source does not establish the cause. The publisher's statistical summary for 2013/14 states that the departmental breakdown was set from weights obtained from the 2008 national agricultural census.\footnote{Official statistical summary for the 2013/14 crop year, p.~5.} Fixed census weights would produce such a common factor, consistent with the diagnostic; the summary does not describe the calculation, and a published description of the method for the seasons after 2021/22 was not found. Area ratios meet the same screen in \NMarkedAreaWord{} transitions, including 2011/12$\to$2012/13, where yield ratios do not. In \NNearYieldWord{} further yield transitions most departments move together (Table~\ref{tab:series}).
+
+\begin{figure}[t]
+\includegraphics{figures/fig_mag.pdf}
+\caption{Official departmental soybean yields and areas: relative range, (max $-$ min)/median, of the ratios between consecutive seasons across departments with positive observations in both. Filled markers: below 1\% (marked transitions); hollow: above. Values below 0.0001\% are drawn at that floor. Dashed line: the 1\% screen. The screen is descriptive; it does not establish how the publisher built the series.}
+\label{fig:mag}
+\end{figure}
+
+Why should a common factor matter for the estimates? A common factor in yield implies a common change in log yield, and proportional allocation of a national total preserves the national change. The pooled model, however, does not rest on the national change alone. With departmental climate and yields, department effects and trends, it uses both the variation common to all departments across seasons and residual departmental variation, so preserving the national aggregate does not guarantee preserving the pooled slope or its uncertainty. Allocation affects most directly the comparisons across departments within a season (season effects, a regression in changes) and the inference. That defence holds only for allocation: if the national total of those seasons was itself projected rather than measured, the pooled variation in those seasons is also affected, and the source does not say which of the two happened.\footnote{In a regression in changes, transition fixed effects absorb the common factor. In the levels model of equation~\eqref{eq:main}, repeated spatial patterns can still influence the slope and its uncertainty, and department trends cannot generally absorb arbitrary common season shocks.}
+
+The direct check is to screen those transitions out, and doing so roughly halves the slope. The screen drops the destination season of each marked transition and keeps the origin. The source does not say which of the two is the projected one, so this is a convention; dropping the origin instead, which removes 2021/22 entirely, gives a smaller attenuation, with an interval that also includes zero (Table~\ref{tab:screens}). The screen also selects on the outcome, since transitions are marked by the low dispersion of the change in log yield across departments. Under the 1\% screen the pooled December--February slope is \Screen{} \ci{\Screenlo}{\Screenhi}. The screen removes \ScreenSeasonsDropped{} entire seasons, but of the \NLargeChangeWord{} transitions with the largest nationwide change it removes only the 2022/23 rebound; most of the seasons it removes are not large common swings. The screened slope is about half the full-panel one, and each estimate lies within the other's interval. The data cannot tell a loss of precision from a weaker association.\footnote{Marginal intervals do not test the difference between slopes on nested samples, and no formal test was run.}
+
+Comparing departments within a season instead, no screen shows a detectable link. With season fixed effects the screened slope is \ScreenFE{} \ci{\ScreenFElo}{\ScreenFEhi}. Conditional on the official yields of the seasons kept, departments hit harder by drought show no detectably larger yield losses than other departments in the same season. This is a conditional description, not evidence of no differential losses: the interval admits differential losses of relevant size, and selection on the outcome limits extrapolation to the seasons dropped. Across the screen variants (strict, 1\% in either window, partial, and the union of yield and area marks) the pooled December--February slope ranges from \Partial{} to \Strict{}, and with season effects no variant shows a detectable association (Table~\ref{tab:screens}).
+
+A different estimand, season-to-season changes, looks at differential growth, and it proves fragile: it regresses the change in log yield between adjacent seasons on the changes in the regressors, with department and transition fixed effects. It is not a clean test, because in the marked transitions the change in log yield is (nearly) the same in every department and transition fixed effects absorb that common component exactly. Dropping those pairs is not neutral either: with department effects and the wetness and heat controls it changes the residualisation, so the slope can move in either direction and attenuation is not guaranteed. Table~\ref{tab:diff} reports the slopes on all pairs and without the screened pairs. Dropping also the nearly allocated transitions, the December--February slope takes the opposite sign to the levels slope; its interval excludes zero with the normal critical value but not with the $t$ critical value (Table~\ref{tab:diff}). The differences estimates are therefore fragile to which pairs are kept. Neither approach resolves measurement error in relative departmental yields.
+
+Turning to the second question, the net retrospective prediction gain rests on one season. With an expanding window (Table~\ref{tab:exp}), the \vOne{} lowers the total RMSE from \ExpBase{} to \ExpvOne{} but wins in \WinsvOne{} of \ExpSeasons{} seasons, short of the pre-specified threshold of 9. These cuts are retrospective, since the SPEI, soil-moisture and NDVI baselines use information later than some target seasons. The gain comes from 2021/22 (Figure~\ref{fig:rmse}), which contributes more than the whole net reduction in squared errors; other seasons subtract (Table~\ref{tab:oosseason}). Leaving 2021/22 out of the evaluation, the aggregate RMSE is \NoTOBase{} for the baseline and \NoTOvOne{} for the \vOne, but the model wins in \WinsNoTOvOne{} of those \SeasonsNoTO{} seasons. The aggregate loss comes from the first two target seasons, with only \TrainFourteenWord{} or \TrainFifteenWord{} training seasons, where the model is much worse than the baseline and over-predicts production of the evaluated departments. That 2021/22, the only severe drought of the evaluation, carries the net gain is what a drought model should show; it also coincides with the measurement break discussed below. One of the model's wins (2017/18) is marginal.
+
+Other yardsticks rank the models differently. On production error, which is conditional on the observed harvested area, the ranking depends on the window: the median absolute error favours the November--January model and puts the \vOne{} behind the baseline (Table~\ref{tab:oosmodel}). There is no formal per-season test of the RMSE differences. Leaving one season out suggested that NDVI predicts almost as well as the best climate model; that does not survive training on earlier seasons only.
+
+\begin{table}[t]
+\caption{Expanding-window evaluation, \ExpFirst--\ExpLast: \ExpSeasons{} target seasons, \ExpN{} department--seasons}
+\label{tab:exp}
+\small
+\begin{tabular}{lrrccc}
+\toprule
+ & \multicolumn{2}{c}{RMSE} & Wins vs & Sign-test & Lower \\
+\cmidrule(lr){2-3}
+Model & All & Without 2021/22 & baseline & $p$ & RMSE \\
+\midrule
+Baseline (no climate) & \ExpBase & \NoTOBase & --- & --- & --- \\
+December--February SPEI + heat & \ExpvOne & \NoTOvOne & \WinsvOne{} of \ExpSeasons & \PsignvOne & \LowervOne \\
+November--January SPEI + heat & \ExpvThree & \NoTOvThree & \WinsvThree{} of \ExpSeasons & \PsignvThree & \LowervThree \\
+November--January NDVI & \ExpNdvi & \NoTONdvi & \WinsNdvi{} of \ExpSeasons & \PsignNdvi & \LowerNdvi \\
+\bottomrule
+\end{tabular}
+\tablenote{RMSE of 100 $\times$ log yield. Coefficients estimated on earlier seasons only; each target season is predicted with its own observed climate, so this is a retrospective evaluation, not a pre-season forecast. ``Without 2021/22'' drops that season from the evaluation without re-estimating (\NoTON{} department--seasons). The pre-specified win threshold (9 of \ExpSeasons{} seasons) is met by no model. Sign-test $p$ assumes independent seasons and is a reference, not a test.}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics{figures/fig_rmse.pdf}
+\caption{Expanding-window RMSE of 100 $\times$ log yield by target season: no-climate baseline and December--February SPEI + heat model, each estimated on earlier seasons only and evaluated with the target season's observed climate. The 2021/22 census season accounts for the model's lower total RMSE.}
+\label{fig:rmse}
+\end{figure}
+
+The season that carries the gain, 2021/22, is also a measurement break. The publisher marks 2021/22, like 2007/08, as census data. Two departments enter the panel that season and a third re-enters, and in 2019/20 the area of two other departments jumps sharply (Table~\ref{tab:series}). The main estimates are not weighted by area, so a department with a few hectares weighs as much as the core departments; the area-weighted check gives a drought slope of \BDrOne. The season that accounts for the net prediction gain therefore coincides with a change in how the data were collected, and the two cannot be separated with this panel. An in-sample by-product, the counterfactual adjustment of observed production to SPEI equal to zero and heat days at their departmental mean, reaches \AdjTOPct\% of observed production in 2021/22 (Table~\ref{tab:series}). It was not validated against independent loss data and is not an estimate of physical losses.
+
+\FloatBarrier
+\section{Limits}
+
+The first limit is identification. There are only \NSeason{} seasons. Without 2021/22 the pooled December--February slope still has an interval that excludes zero; what depends on 2021/22 is the retrospective prediction gain and the November--January window. Without season effects, nationwide shocks that coincide with drought are attributed to it; with them, the drought coefficient is much smaller and its interval admits both zero and associations of relevant size.
+
+Measurement adds a second limit: the nearly proportional transitions described in the data section and the break in 2021/22. The screens drop the destination season of each marked transition by convention and select on the outcome. The series does not separate the main and second (\emph{zafriña}) crops; the window refers to the main crop.
+
+The evaluation is also not real time. The expanding window uses the target season's own climate; SPEI, soil moisture and NDVI are standardised on periods that include later information; yields are the current revision of the official series, not past vintages.
+
+A last limit concerns inference and design. With $G=\NSeason$ the intervals are approximate and $p$-values exploratory. The design was refined in four steps, each specified before it was run but after seeing the previous results; the measurement screens (with an ad hoc 1\% threshold), the season deletions and the differences regression were added afterwards. The climate exposures cannot be rebuilt from source.
+
+\section{Conclusion}
+
+Paraguay's official departmental data show that drier December--February seasons coincide with lower soybean yields, but they do not identify the effect of drought. The pooled slope combines variation common to all departments across seasons with residual departmental variation; with season effects the point estimate falls and its interval admits both zero and associations of relevant size. Under the 1\% screen of transitions in which departmental yields change in nearly the same proportion, the pooled slope is about half and its interval includes zero. Across the screen variants it ranges from \Partial{} to \Strict; with season effects no variant shows a detectable association, and in season-to-season changes the slope is fragile to which pairs are dropped. These data cannot tell a loss of precision from a weaker association.
+
+The net retrospective prediction gain of a drought and heat model rests on 2021/22, the only severe drought of the evaluation and also a census season and a break in the series. Over the other seasons the aggregate error favours a baseline without climate, although the model wins in most of them and the aggregate loss comes from the two seasons with the shortest training sample. A sharper test would need a phenological drought index from daily data anchored to sowing dates, estimated with season fixed effects, weighted by area and with randomisation inference; it was not done here.
+
+Data, sources and their terms are in the repository~\cite{gonzalezmasulli2026repo}. This is preliminary research in progress, and results may change.
+
+\FloatBarrier
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{carter2017} Carter, M., de Janvry, A., Sadoulet, E. and Sarris, A. (2017). Index insurance for developing country agriculture: a reassessment. \emph{Annual Review of Resource Economics}, 9, 421--438. \url{https://doi.org/10.1146/annurev-resource-100516-053352}
+\bibitem{driscoll1998} Driscoll, J. C. and Kraay, A. C. (1998). Consistent covariance matrix estimation with spatially dependent panel data. \emph{Review of Economics and Statistics}, 80(4), 549--560. \url{https://doi.org/10.1162/003465398557825}
+\bibitem{gonzalezmasulli2026repo} Gonz{\'a}lez Masulli, J. M. (2026). \emph{Paraguay climate and agriculture research: code and data}. Software and data, version v1.0.0. \url{https://github.com/Juan-Gonzalez-M/paraguay-climate-agriculture-research}
+\bibitem{hargreaves1985} Hargreaves, G. H. and Samani, Z. A. (1985). Reference crop evapotranspiration from temperature. \emph{Applied Engineering in Agriculture}, 1(2), 96--99. \url{https://doi.org/10.13031/2013.26773}
+\bibitem{johnson2014} Johnson, D. M. (2014). An assessment of pre- and within-season remotely sensed variables for forecasting corn and soybean yields in the United States. \emph{Remote Sensing of Environment}, 141, 116--128. \url{https://doi.org/10.1016/j.rse.2013.10.027}
+\bibitem{lesk2016} Lesk, C., Rowhani, P. and Ramankutty, N. (2016). Influence of extreme weather disasters on global crop production. \emph{Nature}, 529, 84--87. \url{https://doi.org/10.1038/nature16467}
+\bibitem{lobell2011} Lobell, D. B., Schlenker, W. and Costa-Roberts, J. (2011). Climate trends and global crop production since 1980. \emph{Science}, 333(6042), 616--620. \url{https://doi.org/10.1126/science.1204531}
+\bibitem{schlenker2009} Schlenker, W. and Roberts, M. J. (2009). Nonlinear temperature effects indicate severe damages to U.S. crop yields under climate change. \emph{Proceedings of the National Academy of Sciences}, 106(37), 15594--15598. \url{https://doi.org/10.1073/pnas.0906865106}
+\bibitem{vicenteserrano2010} Vicente-Serrano, S. M., Beguer{\'\i}a, S. and L{\'o}pez-Moreno, J. I. (2010). A multiscalar drought index sensitive to global warming: the Standardized Precipitation Evapotranspiration Index. \emph{Journal of Climate}, 23(7), 1696--1718. \url{https://doi.org/10.1175/2009JCLI2909.1}
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Additional estimates}
+
+\begin{table}[!htb]
+\caption{December--February drought slope across samples, screens and weights}
+\label{tab:screens}
+\small
+\begin{tabular}{lrccrr}
+\toprule
+Sample or specification & Drought $\beta_D$ & 95\% interval & $t_{G-1}$ interval & $n$ & $G$ \\
+\midrule
+Full panel & \BDvOne & \ci{\BDvOnelo}{\BDvOnehi} & \ci{\BDvOnePooledtlo}{\BDvOnePooledthi} & \NObs & \NSeason \\
+\quad with season effects & \BDvOneFE & \ci{\BDvOneFElo}{\BDvOneFEhi} & \ci{\BDvOneFEtlo}{\BDvOneFEthi} & \NObs & \NSeason \\
+Area-weighted (previous season) & \BDrOne & \ci{\BDrOnelo}{\BDrOnehi} & --- & --- & --- \\
+\quad heat $\beta_K$ (per day) & \BKrOne & \ci{\BKrOnelo}{\BKrOnehi} & --- & --- & --- \\
+Without 2021/22 & \BDnoTwentyOne & \ci{\BDnoTwentyOnelo}{\BDnoTwentyOnehi} & --- & \NObsNoTO & --- \\
+Without 2008/09, 2011/12 and 2021/22 & \BDnoEpisodes & \ci{\BDnoEpisodeslo}{\BDnoEpisodeshi} & --- & --- & --- \\
+\midrule
+1\% screen (destination season dropped) & \Screen & \ci{\Screenlo}{\Screenhi} & \ci{\Screentlo}{\Screenthi} & \ScreenN & \ScreenG \\
+\quad with season effects & \ScreenFE & \ci{\ScreenFElo}{\ScreenFEhi} & --- & \ScreenN & \ScreenG \\
+\quad November--January window & \ScreenNJ & \ci{\ScreenNJlo}{\ScreenNJhi} & --- & \ScreenNJN & \ScreenNJG \\
+1\% screen (origin season dropped) & \Origin & \ci{\Originlo}{\Originhi} & --- & \OriginN & \OriginG \\
+\quad November--January window & \OriginNJ & \ci{\OriginNJlo}{\OriginNJhi} & --- & \OriginNJN & \OriginNJG \\
+Strict screen & \Strict & \ci{\Strictlo}{\Stricthi} & --- & \StrictN & \StrictG \\
+\quad with season effects & \StrictFE & \ci{\StrictFElo}{\StrictFEhi} & --- & \StrictN & \StrictG \\
+Partial screen & \Partial & \ci{\Partiallo}{\Partialhi} & --- & \PartialN & \PartialG \\
+\quad with season effects & \PartialFE & \ci{\PartialFElo}{\PartialFEhi} & --- & \PartialN & \PartialG \\
+Union of yield and area marks & \Union & \ci{\Unionlo}{\Unionhi} & --- & \UnionN & \UnionG \\
+\quad with season effects & \UnionFE & \ci{\UnionFElo}{\UnionFEhi} & --- & \UnionN & \UnionG \\
+\bottomrule
+\end{tabular}
+\tablenote{Equation~\eqref{eq:main}, 100 $\times$ log yield per unit of the negative part of February SPEI-3 unless stated; approximate Driscoll--Kraay 95\% intervals by season; $t_{G-1}$: Student $t$ critical value with $G-1$ degrees of freedom. The 1\% screen drops \ScreenExcl{} of \NObs{} observations and \ScreenSeasonsDropped{} entire seasons (\ScreenDroppedList). The \NLargeChangeWord{} transitions with the largest nationwide change, measured by the median department ratio, lead into \LargeChangeList. Associations, not causal effects.}
+\end{table}
+
+\begin{table}[t]
+\caption{Drought slope in season-to-season changes}
+\label{tab:diff}
+\small
+\begin{tabular}{lrrrcrc}
+\toprule
+ & & & \multicolumn{2}{c}{December--February} & \multicolumn{2}{c}{November--January} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Pairs used & Pairs & Transitions & $\beta_D$ & 95\% interval & $\beta_D$ & 95\% interval \\
+\midrule
+All adjacent pairs & \DiffPairs & \DiffTrans & \DiffDJF & \ci{\DiffDJFlo}{\DiffDJFhi} & \DiffNDJ & \ci{\DiffNDJlo}{\DiffNDJhi} \\
+Without screened destinations & \DiffExclPairs & \DiffExclTrans & \DiffExclDJF & \ci{\DiffExclDJFlo}{\DiffExclDJFhi} & \DiffExclNDJ & \ci{\DiffExclNDJlo}{\DiffExclNDJhi} \\
+\quad and nearly allocated & \DiffCasiPairs & \DiffCasiTrans & \DiffCasiDJF & \ci{\DiffCasiDJFlo}{\DiffCasiDJFhi} & \DiffCasiNDJ & \ci{\DiffCasiNDJlo}{\DiffCasiNDJhi} \\
+\bottomrule
+\end{tabular}
+\tablenote{Change in 100 $\times$ log yield between adjacent seasons on the changes in the regressors, with department and transition fixed effects; approximate Driscoll--Kraay 95\% intervals. ``Nearly allocated'' drops also the transitions into 2011/12 and 2012/13. For that sample the December--February interval with a $t_{\DiffCasiGminusone}$ critical value is \ci{\DiffCasiDJFtlo}{\DiffCasiDJFthi}.}
+\end{table}
+
+\begin{table}[t]
+\caption{Out-of-sample checks by model}
+\label{tab:oosmodel}
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & Leave one season & Median absolute & RMSE without 2014/15, \\
+Model & out: RMSE & production error (\%) & 2015/16 and 2021/22 \\
+\midrule
+Baseline (no climate) & \LooBase & \MedProdBase & \NoThreeBase \\
+December--February SPEI + heat & \LoovOne & \MedProdvOne & \NoThreevOne \\
+November--January SPEI + heat & \LoovThree & \MedProdvThree & --- \\
+November--January NDVI & \LooNdvi & --- & --- \\
+\bottomrule
+\end{tabular}
+\tablenote{RMSE of 100 $\times$ log yield. Leave one season out trains on later seasons. Median absolute production error across the \ExpSeasons{} expanding-window target seasons. The last column covers $n=\NoThreeN$ department--seasons. In 2021/22, \TOdeptEval{} of the \TOdeptPanel{} departments in the panel have the three training seasons required for evaluation.}
+\end{table}
+
+\begin{table}[t]
+\caption{Expanding-window results for selected target seasons}
+\label{tab:oosseason}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{RMSE} & \multicolumn{2}{c}{Production error (\%)} & Share of net \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Target season & Baseline & Dec--Feb model & Baseline & Dec--Feb model & reduction (\%) \\
+\midrule
+2014/15 & \RmseFourteenBase & \RmseFourteenvOne & \ProdFourteenBase & \ProdFourteenvOne & \ShareFourteen \\
+2015/16 & \RmseFifteenBase & \RmseFifteenvOne & \ProdFifteenBase & \ProdFifteenvOne & \ShareFifteen \\
+2017/18 & \RmseSeventeenBase & \RmseSeventeenvOne & \ProdSeventeenBase & \ProdSeventeenvOne & --- \\
+2018/19 & --- & --- & --- & --- & \ShareEighteen \\
+2021/22 & \RmseTOBase & \RmseTOvOne & \ProdTOBase & \ProdTOvOne & \ShareTO \\
+2024/25 & --- & --- & --- & --- & \ShareTwentyFour \\
+\bottomrule
+\end{tabular}
+\tablenote{RMSE of 100 $\times$ log yield. Production error: predicted minus observed production of the evaluated departments, in percent of observed (positive: over-prediction). Share: contribution of each season to the net reduction in squared errors of the December--February model relative to the baseline; a share above 100\% means that other seasons subtract.}
+\end{table}
+
+\begin{table}[t]
+\caption{Official-series diagnostics, measurement break and in-sample adjustment}
+\label{tab:series}
+\small
+\begin{tabular}{lr}
+\toprule
+Item & Value \\
+\midrule
+Yield transitions with relative range below 1\% & \NMarkedYield{} of \NTransitions \\
+\quad of which ratios agree to numerical precision & \NExactYield \\
+\quad departments observed in both seasons & \MarkedDeptMin--\MarkedDeptMax \\
+Area transitions with relative range below 1\% & \NMarkedArea \\
+2010/11$\to$2011/12: departments within 1\% of the median & \NearAIn{} of \NearAN \\
+\quad relative range among them (\%) & \NearADisp \\
+2011/12$\to$2012/13: departments within 1\% of the median & \NearBIn{} of \NearBN \\
+\quad relative range among them (\%) & \NearBDisp \\
+\midrule
+Department re-entering in 2021/22: area in 2009/10--2010/11 (ha) & about \PYthreeArea \\
+First department with an area jump in 2019/20 (ha) & \AreaSixteenBefore{} $\to$ \AreaSixteenAfter \\
+Second department with an area jump in 2019/20 (ha) & \AreaSeventeenBefore{} $\to$ \AreaSeventeenAfter \\
+\midrule
+In-sample adjustment, 2021/22 (million tonnes) & \AdjTOMt \\
+\quad share of observed production (\%) & \AdjTOPct \\
+In-sample adjustment, 2013/14, a high-harvest season (\% of production) & \AdjThirteenPct \\
+\bottomrule
+\end{tabular}
+\tablenote{Relative range: (max $-$ min)/median of the department ratios between consecutive seasons. Marked yield transitions: \MarkedYieldList. Adjustment: observed production adjusted to SPEI equal to zero and heat days at their departmental mean; not validated against independent loss data and not an estimate of physical losses.}
+\end{table}
+
+
+\end{document}

@@ -1,0 +1,10 @@
+# LaTeX auxiliaries (PDF is kept)
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc

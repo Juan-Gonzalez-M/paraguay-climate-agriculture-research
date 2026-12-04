@@ -1,0 +1,9 @@
+"parameter","value"
+"train_start",2007
+"train_end",2015
+"eval_start",2016
+"eval_end",2024
+"trigger_quantile",0.333333333333333
+"rain_threshold_z",-0.555764321258376
+"ndvi_threshold_z",-0.141783767295323
+"target_mean_budget",10

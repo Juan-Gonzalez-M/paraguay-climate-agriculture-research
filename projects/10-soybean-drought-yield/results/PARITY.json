@@ -1,0 +1,160 @@
+{
+  "description": "Parity of a run from data/derived/ (run_all.sh) with the original research runs, checked by code/check_parity.py with tolerances fixed before running.",
+  "reference_runs": {
+    "v3": "sequia_soja_10r_v3_20260929T140833160392Z",
+    "v4": "ventana_expansiva_10r_v4_20261004T231801525409Z"
+  },
+  "checked": "2026-11-29",
+  "checked_tree": "run_all.sh from the current data/derived/ (data/MANIFEST.csv sha256 41475658de7f7f74eda0273a27fa98770daa1964749d4bb74c52db42230c8292); supersedes the 2026-11-28 check, made before the provenance field of three derived files was rewritten",
+  "supplementary_note": "sensibilidad/ (code/sensibilidad_campania.R, code/diagnostico_asignacion_mag.R and code/sensibilidad_asignacion_mag.R, added 2026-11-29) postdates the original runs, so it is unpaired here; results/sensibilidad/ is byte-identical to the same run",
+  "release_check": {
+    "command": "python3 code/check_parity.py --release <fresh run> results",
+    "rule": "every supplementary group, the MAG group included, must be present in both the fresh run and results/",
+    "checked": "2026-11-29",
+    "passed": true,
+    "supplementary_compared": [
+      "sensibilidad/asignacion_mag_reestimacion.csv",
+      "sensibilidad/asignacion_mag_variantes.csv",
+      "sensibilidad/efectos_fijos_campania.csv",
+      "sensibilidad/eliminacion_campania.csv",
+      "sensibilidad/mag_asignacion.csv",
+      "sensibilidad/mag_diferencias.csv",
+      "sensibilidad/robustez_v1.csv",
+      "sensibilidad/v4_contribucion_por_campania.csv",
+      "sensibilidad/v4_resumen_objetivos.csv"
+    ],
+    "supplementary_missing_release": []
+  },
+  "tolerance": 1e-10,
+  "expected": 18,
+  "missing": [],
+  "missing_in_reference": [],
+  "extra": [],
+  "supplementary_compared": [],
+  "supplementary_unpaired": [
+    "sensibilidad/asignacion_mag_reestimacion.csv",
+    "sensibilidad/asignacion_mag_variantes.csv",
+    "sensibilidad/efectos_fijos_campania.csv",
+    "sensibilidad/eliminacion_campania.csv",
+    "sensibilidad/mag_asignacion.csv",
+    "sensibilidad/mag_diferencias.csv",
+    "sensibilidad/robustez_v1.csv",
+    "sensibilidad/v4_contribucion_por_campania.csv",
+    "sensibilidad/v4_resumen_objetivos.csv"
+  ],
+  "supplementary_partial": [],
+  "empty": [],
+  "files": {
+    "v3/coeficientes.csv": {
+      "rows": 18,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v3/contabilidad.csv": {
+      "rows": 6,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v3/decision.csv": {
+      "rows": 1,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v3/muestra.csv": {
+      "rows": 1,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v3/panel_estimacion.csv": {
+      "rows": 240,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v3/perdida_implicita_por_campania.csv": {
+      "rows": 18,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v3/validacion_dejar_campania_fuera.csv": {
+      "rows": 19,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/comparacion_base.csv": {
+      "rows": 3,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/predicciones_expansivas.csv": {
+      "rows": 148,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/reproduccion.csv": {
+      "rows": 4,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/reproduccion_v3/coeficientes.csv": {
+      "rows": 18,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/reproduccion_v3/contabilidad.csv": {
+      "rows": 6,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/reproduccion_v3/decision.csv": {
+      "rows": 1,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/reproduccion_v3/muestra.csv": {
+      "rows": 1,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/reproduccion_v3/panel_estimacion.csv": {
+      "rows": 240,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/reproduccion_v3/perdida_implicita_por_campania.csv": {
+      "rows": 18,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/reproduccion_v3/validacion_dejar_campania_fuera.csv": {
+      "rows": 19,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    },
+    "v4/validacion_expansiva.csv": {
+      "rows": 12,
+      "identical_sha": true,
+      "max_abs_diff": 0.0,
+      "mismatches": []
+    }
+  },
+  "pass": true,
+  "release": false,
+  "supplementary_missing_release": []
+}

@@ -1,0 +1,337 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage{style/pubnote}
+\usepackage{threeparttable}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Rain, Vegetation, or Both? What a Backtest of Parametric Index Contracts Can Distinguish for Paraguayan Soybean},
+  pdfauthor={Juan Manuel Gonzalez Masulli},
+  pdfsubject={Parametric index insurance; basis risk; soybean; Paraguay},
+  pdfkeywords={index insurance, basis risk, satellite rainfall, satellite NDVI, soybean, Paraguay},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\input{numbers.tex}
+% One label per contract in the text, tables, figure and slides.
+\newcommand{\Rain}{Rain}
+\newcommand{\NDVIc}{NDVI}
+\newcommand{\Comb}{Combined}
+
+\renewcommand{\pubtitle}{Rain, Vegetation, or Both?\\[0.6ex]{\Large\mdseries What a Backtest of Parametric Index Contracts\\ Can Distinguish for Paraguayan Soybean}}
+\renewcommand{\pubshorttitle}{Index contracts for soybean losses in Paraguay}
+\renewcommand{\pubauthor}{Juan Manuel Gonzalez Masulli}
+\renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
+\renewcommand{\pubaffiliation}{Asunción, Paraguay}
+\renewcommand{\pubdate}{Preliminary Research Brief, November 2026}
+\renewcommand{\pubjel}{G22, Q14, Q54}
+\renewcommand{\pubkeywords}{index insurance; basis risk; satellite rainfall; satellite NDVI; soybean; Paraguay}
+\renewcommand{\pubdisclaimer}{The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.}
+
+\begin{document}
+\pubabstract{A parametric insurance contract pays when an index crosses a threshold, not when a loss is assessed. For Paraguayan soybean, should that index be rainfall, satellite-measured vegetation or both, if the aim is to leave the smallest losses uncovered in bad seasons? I backtest three hypothetical contracts with equal training budgets, calibrated on earlier seasons and applied unchanged to later ones. On the published departmental yield series, in this sample and with this loss measure, they cannot be told apart with confidence. In \NEvalNoOwn{} of \NEvalSeasons{} evaluation seasons, departmental yields largely reproduce an earlier season's pattern through chains of almost common factors. The combined contract nominally leaves the least mean loss uncovered in bad seasons, but averaging guarantees part of that lead, all of its lead over rainfall comes from seasons with common-factor or unexplained marks, other loss benchmarks can tie or reorder the contracts, and for the most severe losses none is clearly better. The contribution is a diagnosis of the series and a reproducible framework, not evidence for any index.}
+\makepubcover
+
+\section{Question}
+
+Parametric (index) insurance pays when an observable index crosses a threshold, not when a loss is assessed. That makes it cheap to settle and hard to manipulate, but it creates basis risk: a farmer can suffer a loss and receive nothing, or be paid without a loss. Whether a given index provides \emph{reliable protection} is therefore an empirical question about the joint distribution of payouts and losses, especially in bad years \citep{Morsink2016,Jensen2016}. Basis risk also shapes whether such contracts are worth buying at all \citep{Clarke2016}.
+
+Soybean is central to Paraguay's agriculture, and the main-season (\emph{zafra}) crop is exposed to summer rainfall shortfalls. Two inexpensive, publicly available indices are natural candidates for a parametric trigger: satellite-gauge rainfall and satellite vegetation greenness. This Research Brief asks a narrow question: \emph{with an equal training budget, does a contract triggered by rainfall, by NDVI, or by both leave less soybean loss uncovered in bad seasons?} Thresholds, normalizations, payout scales and trends are estimated on training data and then applied to the evaluation block. Section~\ref{sec:design} states which rules appear in the saved versions of the design that the author keeps, and which do not. I report what the primary estimand shows, where the ranking depends on the metric and on the loss benchmark, and why the sample cannot settle the question.
+
+The contribution is methodological, not a positive result for any contract. It is a transparent backtest whose main rules appear in a saved version of the design that precedes the first stored evaluation results, and it shows that, with this loss measure, the public departmental yield series is too short, and its departmental figures too dependent on earlier seasons, to choose between these contracts. \Comb's nominal lead over \Rain{} comes entirely from seasons whose published departmental yields are reached by an almost common factor or carry an unexplained ``(1)'' mark (\FlagOneSeasonList); see Section~\ref{sec:posthoc}. The Research Brief is addressed to those who would design or supervise such a product, not to farmers choosing cover.
+
+\section{Data}
+
+The unit of observation is a department-season. A season $c/c{+}1$ is indexed by its starting year $c$.
+
+Losses are measured on official yields. Department-level soybean yield (kg/ha) and harvested area (ha) come from the official historical crop production series. A single release of the series is used by a fixed rule; overlapping releases are excluded rather than reconciled by matching values, and national totals are never mixed with department sums. The published departmental series is used as constructed.
+
+How that published series moves matters for everything that follows. In several campaign transitions the published departmental yields (and areas) change by the same, or almost the same, factor. Among departments with positive published yields in both seasons, yield ratios are then nearly identical, which limits what these transitions reveal about local yield changes (Section~\ref{sec:posthoc}). Two kinds of publisher marks add to this. All yield and area cells used in the \FlagOneSeasonList{} evaluation carry an unexplained ``(1)'' mark, and all yield and area cells of \CensusSeasonList{} carry the publisher's census mark. Together with the common-factor transitions, this suggests that the intercensal departmental figures may be projected from a census anchor; the per-season files used here do not say so, and this Research Brief does not assert it. The publisher's statistical summary for 2013/14 states that the departmental breakdown was set from weights obtained from the 2008 National Agricultural Census.\footnote{Official statistical summary for the 2013/14 crop year, p.~5.} Fixed census weights would produce such common-factor transitions, consistent with the diagnostic of Section~\ref{sec:posthoc}; the summary does not describe the calculation, and a published description of the method for the seasons after 2021/22 was not found.
+
+The two indices come from satellites. Monthly precipitation comes from a satellite-and-gauge rainfall product \citep{Funk2026CHIRPS3}, aggregated to departments as area-weighted means over the official 2022 department boundaries; the rainfall index is the December--February sum. Monthly NDVI comes from a satellite vegetation product at 1~km. Pixels are screened for quality and averaged, weighted by pixel area, over \emph{all} such pixels in each department. No cropland mask is applied, so the department NDVI mixes soybean with pasture, forest and other land cover. The vegetation index is the November--January mean.
+
+The provenance of these climate inputs is only partly documented. The backtest runs on frozen derived climate inputs with recorded integrity checks. The original download inventories and dates were not recorded, and rebuilding these aggregates from the original publications has not been shown to reproduce them end to end. The results are therefore a frozen-input backtest, and their upstream reconstruction remains open.
+
+The windows are checked against the crop calendar. Published crop calendars for Paraguay place the main-season soybean harvest between late December and mid-March. The rainfall window was not selected on phenological grounds; the calendar only shows that it overlaps the harvest period. It is not contained in the harvest window: the index sums all of December, while the harvest only begins in late December, so the first weeks of December precede it. The calendar check compares whole months and records overlap without containment (Section~\ref{sec:limits}). The November--January NDVI window is an assumption: it is treated as an early vegetation signal, not as a certified crop stage.
+
+All three months of each window must be available. The panel covers seasons \TrainStart{} to \EvalEnd.
+
+\section{Design and what was fixed in advance}
+\label{sec:design}
+
+The design was written in an analysis document dated 11 October 2026. The sequence below rests on saved versions of that document and stored run outputs kept by the author; they date versions, not decisions, and carry no external timestamp. Neither is distributed with this release, so the sequence cannot be checked from it. A version saved that day, earlier than the first stored run with evaluation results, contains items 1, 3 and 5 to 9 below; ``pre-specified'' refers to these elements only. Two rules are not in that saved version: the support rule (item 2) and the rule that selects a single release of the yield series. The pooled reading of the tercile trigger (item 4) is implemented in the first stored complete run but is not written in the document. The diagnostics of Section~\ref{sec:posthoc} came later. Appendix~\ref{app:timeline} gives the chronology. Separately, numerical thresholds, normalizations, payout scales and trends are calibrated on training data only.
+
+\begin{enumerate}[leftmargin=*]
+\item Training covers \TrainStart--\TrainEnd{} (\NTrainSeasons{} seasons) and evaluation \EvalStart--\EvalEnd{} (\NEvalSeasons{} seasons).
+
+\item Under the support rule, a department is kept only if it has complete, valid yield, area, rainfall and NDVI in all training seasons, so that every department's normalization and trend use the same past. Of \NDeptCandidates{} candidate departments, \NDeptIncluded{} qualify (\NTrainObs{} training and \NObsAll{} evaluation department-seasons). The other \NDeptExcluded{} are excluded for incomplete training history; they are not imputed and their absence is not read as absence of loss.
+
+\item Each index is standardized by department with training data only: $z_{dc} = (x_{dc} - \bar{x}_d)/s_d$.
+
+\item Triggers use pooled terciles. A trigger fires when $z_{dc}$ is at or below the $\TriggerQuantile$ quantile of the \emph{pooled} training distribution of $z$ across all departments ($z \leq \RainThrZ$ for \Rain{} and $z \leq \NDVIThrZ$ for \NDVIc{}). Because the threshold is pooled, trigger frequencies need not be equal across departments. The written contract specifies the training $\TriggerQuantile$ quantile of each standardized signal but does not say whether it is pooled or department-specific. The pooled reading is the one implemented and is documented as an implementation choice; nothing outside the author's own records dates when it was made.
+
+\item The contracts share an equal budget. The \Rain{} and \NDVIc{} contracts pay \GrossSingle{} units when their trigger fires; the \Comb{} contract pays \GrossComb{} units per trigger (\GrossComb+\GrossComb). Each gross schedule is multiplied by a constant chosen so that the mean training payout equals \Budget{} units per department-season. With pooled terciles exactly one third of training observations trigger each index, so all three scaling constants equal \ScaleCommon{} and the maximum payout is \MaxPayComb{} units in every contract. Triggers and constants are applied unchanged to evaluation; the budget is \emph{not} recalibrated, so realized evaluation payouts can differ from \Budget.
+
+\item The loss is hypothetical. For each department, a linear trend of published yield on year is fitted on training data; its out-of-sample prediction $y^{*}_{dc}$ is the counterfactual yield. The hypothetical loss is $L_{dc} = \max\{0,\; 100\,(1 - y_{dc}/y^{*}_{dc})\}$, in per cent of a unit sum insured. It is not an observed loss and not a causal effect of weather; it ignores prices, insured area, costs and within-department heterogeneity.
+
+\item An evaluation season is bad if the area-weighted mean of $L$ across departments is at least \BadThreshold\%. The weights are published harvested areas, which share the construction issues of the yield series (Section~\ref{sec:posthoc}); a classification by simple means, matching the estimand, was not part of the design and is not reported.
+
+\item The estimands are built on uncovered loss. With payout $P_{dc}$ and uncovered loss $U_{dc} = \max\{L_{dc} - P_{dc}, 0\}$, the primary estimand is the mean of $U$ over bad-season department-seasons. Secondary metrics are the reduction in mean squared loss, $100\,(1 - E[U^2]/E[L^2])$; the share of tail loss left uncovered, $100 \sum_{L \geq \TailThreshold} U / \sum_{L \geq \TailThreshold} L$; payouts when $L = 0$; and the root mean squared difference between $P$ and $L$, which is a diagnostic, not the design objective. Metrics are simple means over department-seasons; only the bad-season classification is area-weighted. Both thresholds are applied to the unrounded loss.
+
+\item There is a single sensitivity. The only pre-specified sensitivity drops \WorstSeason{} from the evaluation, without re-estimating anything. Because all contracts turned out to pay identically in that season, it cannot change the ranking (Section~\ref{sec:sens}); it is reported as a description, not as a robustness test. The diagnostics of Section~\ref{sec:posthoc} were added afterwards and are not part of the contract.
+\end{enumerate}
+
+No contract is called best without naming the metric: the primary estimand ranks contracts by mean uncovered loss in bad seasons, and the tail share can rank them differently. No claim is made about farmer welfare, actuarial viability or poverty.
+
+\section{Results}
+
+The bad seasons under the frozen definition are \BadSeasonList{} (Table~\ref{tab:seasons}). The worst, \WorstSeason, stands out, with an area-weighted mean loss far above that of any other season. Mean hypothetical loss in bad seasons is about 1.8 times its mean over all evaluation seasons (Table~\ref{tab:main}).
+
+\begin{table}[t]
+\centering
+\caption{Evaluation seasons: area-weighted hypothetical loss and uncovered loss by contract}
+\label{tab:seasons}
+\small
+\input{tables/seasons.tex}
+\tablenote{Notes: per cent of a unit sum insured, weighted by published harvested area across the \NDeptIncluded{} departments. A season is bad if the area-weighted loss is at least \BadThreshold\%. These weighted figures differ from the unweighted means in Table~\ref{tab:main}.}
+\end{table}
+
+The primary estimand comes first. The figures in this section are nominal and retrospective: the indices come from current archive versions, whose availability at a settlement date is not verified, and the NDVI averages over all land cover. They must be read with Section~\ref{sec:posthoc}, which shows that the seasons driving them largely reproduce an earlier season's departmental yield pattern through chains of almost common factors or carry an unexplained mark. Under the pre-specified linear-trend benchmark, in bad seasons, \Comb{} leaves the lowest mean uncovered loss: \UncovBadComb{}, against \UncovBadRain{} for \Rain{}, \UncovBadNDVI{} for \NDVIc{} and \UncovBadNone{} without cover (Table~\ref{tab:main}, Figure~\ref{fig:tail}). That is roughly half the loss without cover. The margin over \Rain{} is small (\UncovGapBadRainComb{} units), and the margin over \NDVIc{} is larger (Table~\ref{tab:lead}). \Comb{} also has the largest reduction in mean squared loss and the lowest root mean squared difference between payout and loss. Over all evaluation seasons \Comb{} also leaves the lowest mean uncovered loss, although \Rain{} and \NDVIc{} swap places. Weighted by published harvested area, which the estimand does not do, the bad-season ordering of the single contracts also reverses (Table~\ref{tab:bench}, last row).
+
+How much of that margin is mechanical? With the scales used here the combined payout is exactly the average of the two single-index payouts. Uncovered loss $U = \max\{L - P, 0\}$ is convex in $P$, so by Jensen's inequality \Comb{}'s uncovered loss is at most the average of the two single-index uncovered losses at every department-season, and no violation occurs in the evaluation panel; the same holds for $E[U^2]$, the RMSE and the uncovered tail amount. Averaging the payouts thus guarantees an uncovered loss at most equal to the average of the two single-index contracts. Subtracting half the gap between the single contracts from the gain against that average gives the lead over \Rain{} (Table~\ref{tab:lead}). That lead, not the averaging gain, is the empirical content of the ranking, and it says little about whether two indices carry more information than one.
+
+The ranking is driven by the other bad seasons. In \WorstSeason{} every contract paid its maximum of \MaxPayComb{} units to all \NDeptWorst{} departments, so the contracts are indistinguishable there and the cap, not the index, determines what remains uncovered.
+
+\begin{table}[t]
+\centering
+\caption{Evaluation metrics by contract}
+\label{tab:main}
+\small
+\input{tables/metrics_main.tex}
+\tablenote{Notes: payouts and losses in per cent of a unit sum insured; simple means over department-seasons. Training mean payout is \Budget{} for every contract. Reduction in mean squared loss is $100(1 - E[U^2]/E[L^2])$. Tail loss uncovered is the share of loss in department-seasons with $L \geq \TailThreshold\%$ that is not covered. Payout when $L=0$ sums payouts to department-seasons with zero hypothetical loss.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{\FigDir tail_protection_bad_seasons}
+\caption{Mean uncovered hypothetical loss in the \NBadSeasons{} bad evaluation seasons, by contract (per cent of a unit sum insured). Linear-trend loss benchmark; simple means over the \NObsBad{} bad-season department-seasons (\NDeptIncluded{} departments).}
+\label{fig:tail}
+\end{figure}
+
+In the tail, \Comb{} does not dominate. Among bad-season department-seasons with $L \geq \TailThreshold\%$, \NDVIc{} leaves \TailShareBadNDVI\% of tail loss uncovered, against \TailShareBadComb\% for \Comb{} and \TailShareBadRain\% for \Rain{}, a small gap. The mechanism is visible in the counts (Table~\ref{tab:tailzero}): \Comb{} leaves fewer tail observations entirely unpaid, but when only one index fires it pays \GrossComb{} rather than \GrossSingle{} units. Partial payment in many large-loss cases can therefore leave more tail loss uncovered in aggregate than full payment in fewer cases.
+
+The tail order is also fragile. The tail is classified on the unrounded loss, and one bad-season cell in \TailNearSeason{} lies just below the threshold. If losses were rounded to one decimal before classification, that cell would join the tail and \Comb{} would leave the smallest share uncovered (Table~\ref{tab:tailzero}). Which contract looks better depends on whether one weighs the frequency of missed severe losses or their uncovered amount. That is why the tail metric and the primary estimand are reported separately, and neither is treated as a tie-breaker.
+
+Realized payouts also differ. All three contracts cost \Budget{} units in training, but realized evaluation payouts do not match that budget (Table~\ref{tab:main}). In bad seasons \Rain{} paid the most on average and \NDVIc{} the least, so \Rain's lower uncovered loss than \NDVIc{} in bad seasons coincides with larger realized payouts there. These are realizations of rules with the same \emph{expected training budget}; they say nothing about premiums or profitability.
+
+Basis risk also runs the other way. Within bad seasons, some department-seasons had zero hypothetical loss; \Rain{} and \Comb{} paid in most of them and \NDVIc{} in one, and \Rain{} paid the largest total (Tables~\ref{tab:main} and~\ref{tab:tailzero}). Over all evaluation seasons \Comb{} pays in the most zero-loss cases. These counts describe basis risk in a department aggregate; they are not error rates of a real policy.
+
+\section{Pre-specified sensitivity: excluding \WorstSeason}
+\label{sec:sens}
+
+Because all contracts pay identically in \WorstSeason, excluding it cannot change the ranking; the sensitivity only shows that the ranking rests on the other \NSeasonsBadExcl{} bad seasons (Table~\ref{tab:sens}). Dropping \WorstSeason{}, without retraining anything, preserves the order on the primary estimand: \Comb{} first, then \Rain{}, then \NDVIc{}. The tail result is also preserved, and the gap widens: \NDVIc{} still leaves the smallest share of tail loss uncovered. This is a description of the remaining bad seasons, not a robustness test; Section~\ref{sec:posthoc} shows the checks that do move the result.
+
+\begin{table}[t]
+\centering
+\caption{Pre-specified sensitivity: evaluation without \WorstSeason}
+\label{tab:sens}
+\small
+\input{tables/metrics_sensitivity.tex}
+\tablenote{Notes: as in Table~\ref{tab:main}. Trends, normalizations, triggers and budget constants are those estimated on \TrainStart--\TrainEnd; nothing is re-estimated.}
+\end{table}
+
+\section{Post-hoc diagnostics}
+\label{sec:posthoc}
+
+The two diagnostics below were added afterwards. They are not part of the pre-specified contract.
+
+The first diagnostic concerns the loss benchmark. The set of bad seasons, and with it the primary estimand, depends on the counterfactual yield. Table~\ref{tab:bench} keeps the triggers, payouts and the \BadThreshold\% bad-season threshold fixed and replaces the departmental linear trend by other benchmarks estimated on training seasons only. With either training-mean benchmark (all training seasons, or the last five), only \BadListBenchMean{} is classified as bad and the three contracts tie; the tie reflects that reclassification. Holding the \NBadSeasons{} original bad seasons fixed and changing only the loss measure, the order moves: with the training mean \NDVIc{} leaves \UncovFixMeanNDVI, \Comb{} \UncovFixMeanComb{} and \Rain{} \UncovFixMeanRain; \NDVIc{} also leads under the five-season mean and the median, \Comb{} under the drought-free trend, and \Rain{} is last under every alternative (not tabulated). The training median and the linear trend that omits the training seasons the publisher marks as drought-affected (\DroughtSeasonsExcluded) retain the ranking across two bad seasons, \BadListBenchMedian, with smaller margins over \Rain{} than in the main case (Table~\ref{tab:lead}). One of those two seasons is \WorstSeason, where all contracts pay identically, so each margin rests on the other. Excluding each season separately from the full training sample, the 2008/09 drought early in the training sample steepens the linear trends, and extrapolating them makes later seasons look bad; 2011/12, at the centre of the training seasons and itself a nearly proportional cut (below), shifts the level of the trends rather than their slope.
+
+\begin{table}[t]
+\centering
+\caption{Post-hoc: mean uncovered loss in bad seasons under alternative loss benchmarks}
+\label{tab:bench}
+\small
+\input{tables/benchmarks.tex}
+\tablenote{Notes: per cent of a unit sum insured; simple means over bad-season department-seasons except in the last row, which weights by published harvested area. Triggers, payouts and the bad-season threshold are those of the pre-specified contract; each benchmark is estimated on \TrainStart--\TrainEnd{} only.}
+\end{table}
+
+The second looks for common factors in the published yield series. For each pair of consecutive campaigns, the diagnostic reports the number of matched departments and the minimum, maximum and relative range of their year-on-year ratios for yield and area. A transition is flagged as a common factor when the relative range is below \CommonFactorTolPct\%. About four in ten of the yield transitions are flagged, and slightly more area transitions; in two yield transitions all ratios are equal to floating-point precision (Table~\ref{tab:construct}). The bad seasons \AllocSeasonList{} are reached by such a transition: from \AllocFromA{} to \AllocSeasonA{}, and from \AllocFromB{} to \AllocSeasonB{}, the yields of all departments with published data in both seasons, including departments outside the sample, changed by almost the same percentage.
+
+These two seasons account for most of \Comb{}'s margin over \Rain{} on the primary estimand (Table~\ref{tab:lead}). The rest comes from \FlagOneSeasonList, where all yield and area cells used carry an unexplained ``(1)'' mark. The worst season, \WorstSeason, contributes nothing; it is the only evaluation campaign with census-marked departmental data, and there the contracts cannot be told apart. Hence all of the margin comes from seasons with a common-factor or ``(1)'' mark, and none of it from an unmarked season. Publisher marks (census, ``(1)'') and the common-factor transitions detected by this study are distinct signals, and empty cells are a third, separate indicator. \EvalUnmarkedList{} are the only evaluation seasons with neither of the first two, and neither is bad (2019/20 has an empty yield cell for a department outside the sample because of its incomplete history).
+
+What does that mean for \AllocSeasonB? Because every departmental yield in \AllocSeasonB{} is the \EvalCensusSeason{} yield times almost the same factor, the relative pattern of yields in \AllocSeasonB{} reproduces that of \EvalCensusSeason{} almost exactly. The hypothetical losses are recalculated against each department's trend and truncated at zero, so the loss map is inherited only in part; across departments, the losses of the two seasons are positively but far from perfectly correlated (Table~\ref{tab:construct}). The contracts are scored in \AllocSeasonB{}, which supplies close to half the margin, against a yield pattern carried over from the previous season. This is a possible bias in the measured loss, not only noise.
+
+The inheritance does not stop at one step, because consecutive common-factor transitions accumulate. \AllocSeasonA{} is reached by a chain of consecutive flagged transitions in both yield and area, starting from \ChainAnchorA, a training season. Across the sample departments, the ratio of \AllocSeasonA{} to \ChainAnchorA{} yields varies by only a small fraction of a per cent (Table~\ref{tab:construct}). The cross-section of hypothetical losses in \AllocSeasonA{} is therefore, almost entirely, the \ChainAnchorA{} yield pattern against trends fitted on those same training years. In the same way, \ChainEndB{} is the \EvalCensusSeason{} yield pattern times almost one factor. In all, \EvalNoOwnList{} are reached by chains of almost common factors, so their departmental yields largely reproduce the relative pattern of the anchor season; only \EvalOwnList{} are their own anchors. Among the bad seasons in which the contracts differ, the only one without an incoming transition flagged at \TolPctOne\% is \FlagOneSeasonList, which carries the unexplained ``(1)''.
+
+The same construction affects the training sample. It enters the yield trends directly; normalizations and triggers are computed from rainfall and NDVI, so it reaches them only through the support rule that fixes the sample. The flagged transitions are hardly sensitive to the tolerance: raising it from \TolPctOne\% to \TolPctTwo\% adds one training transition, and \TolPctFive\% adds none (Table~\ref{tab:construct}). The transition added at \TolPctTwo\% is the publisher's drought: from \DroughtTransFrom{} to \DroughtTransTo{} the yields of all departments with data in both seasons fall to about half their previous value, by almost the same factor. That drought season, which the drought-free benchmark of Table~\ref{tab:bench} removes, is thus itself a nearly proportional cut; lying at the centre of the training seasons, it shifts the level of the linear trends, while the steepening comes from 2008/09. The training-mean and median benchmarks of Table~\ref{tab:bench} do not extrapolate a fitted trend, but they too are estimated on the constructed training years; no benchmark available here avoids that series.
+
+What do the marks imply? The pattern is consistent with proportional allocation or projection by the publisher. The available files cannot establish how the numbers were produced, beyond the publisher's statement that the departmental breakdown uses weights from the 2008 census. The exercise is therefore a backtest against the published series as constructed. Among departments with positive published yields in both seasons, yield ratios are nearly identical in the flagged transitions, limiting what they reveal about local yield changes. Validation against local losses would require independently measured outcomes.
+
+\section{Limitations}
+\label{sec:limits}
+
+The first limitation is the small number of seasons. The evaluation has \NEvalSeasons{} seasons and \NBadSeasons{} bad ones, and in one of them the contracts cannot be told apart. With so few independent events, differences of one or two units should not be read as evidence that one index is better. As an illustration, not a formal test of the design: \Comb{} beats \Rain{} in every bad season where they differ, and an exact one-sided sign test on those seasons gives the smallest $p$-value attainable with so few seasons (Table~\ref{tab:lead}). With three seasons and plausible dependence between campaigns, that $p$-value is illustrative only.
+
+Nor are departments independent. Weather shocks are spatially correlated: in \WorstSeason{} all \NDeptWorst{} departments triggered both indices. The \NObsAll{} evaluation department-seasons are far fewer independent events than their count suggests; more spatial units do not substitute for more years \citep{Stigler2022}.
+
+The data are also retrospective. The indices are computed from current archive versions of the satellite products. A real contract settles on what is available at the settlement date, possibly preliminary data; whether the versions used were available then is not verified. The satellite behind the vegetation index is past its design life; operational use would need a successor sensor.
+
+The rainfall window has a weak basis. The December--February window is justified only by its overlap with the published harvest calendar, not by the crop stages most sensitive to water stress (flowering and grain filling); it was not chosen on phenological grounds. It also sums all of December, while the published harvest starts only in late December, and the whole-month calendar check cannot detect this.
+
+The provenance of the climate inputs remains open. The climate inputs are frozen derived aggregates; their reconstruction from the original publications has not been shown to reproduce them.
+
+The departmental breakdown of the published series also limits the evaluation. In several campaigns the departmental series moves by a common factor, \CensusSeasonList{} carry a census mark and \FlagOneSeasonList{} an unexplained ``(1)'' (Section~\ref{sec:posthoc}). Every bad season carries one of these signals (the common factors are detected by this study, not marked by the publisher), and in most evaluation seasons the departmental yields largely reproduce the pattern of an earlier season through chains of almost common factors. The evaluation is against the series as constructed, not against independently measured local outcomes.
+
+There is no crop mask. Department NDVI averages over all land cover. A cropland or soybean mask could change the NDVI result in either direction.
+
+The loss is a trend gap. $L$ is the shortfall from a linear trend fitted on \NTrainSeasons{} seasons. It is not an observed indemnifiable loss, not farm-level, and not a causal effect of weather. Other benchmarks reclassify seasons: training means remove the ranking, and the median and the drought-robust trend keep it with smaller margins (Table~\ref{tab:bench}). With the bad seasons held fixed, the ranking among the indexed contracts changes (Section~\ref{sec:posthoc}).
+
+There are no premia and no real policy. The budget normalization makes contracts comparable without pricing them. There are no loadings, deductibles, reinsurance, settlement rules or demand responses, and nothing is inferred about farmer welfare, adoption or credit.
+
+Finally, aggregation hides heterogeneity. Department aggregates hide within-department heterogeneity, and these data cannot measure farm-level basis risk.
+
+\section{Conclusion}
+
+On the published departmental yield series, in this sample and with this loss measure, these contracts cannot be told apart with confidence. In \NEvalNoOwn{} of the \NEvalSeasons{} evaluation seasons the departmental yields largely reproduce an earlier season's pattern through chains of almost common factors. In the bad seasons where the contracts differ, the only one that is its own anchor carries an unexplained mark.
+
+Nominally, under the linear-trend loss benchmark, \Comb{} had the lowest mean uncovered yield shortfall across the \NDeptIncluded{} included departments in the \NBadSeasons{} evaluation seasons classified as bad. Omitting \WorstSeason{} cannot change that ranking, because all contracts pay identically there. Averaging two payouts guarantees an uncovered loss no larger than the average of the single contracts, so the informative quantity is the \UncovGapBadRainComb-point lead over \Rain{}. With the training mean as benchmark the contracts tie because only \WorstSeason{} remains bad, and with the original bad seasons held fixed \NDVIc{} moves narrowly ahead. All of that lead comes from seasons whose published departmental yields move by a common factor (\AllocSeasonList) or carry an unexplained ``(1)'' (\FlagOneSeasonList), while the census season \EvalCensusSeason{} contributes nothing. On the share of tail losses left uncovered the ranking differs: \NDVIc{} leaves the smallest share, because \Comb{} often pays only half when one index fires, and that order flips if a single loss just below the threshold is rounded into the tail.
+
+The differences are small relative to the evidence, which comes from \NEvalSeasons{} evaluation seasons, \NBadSeasons{} of them bad. The main lesson is that conclusions are sensitive to the loss benchmark and the protection metric, and the \NEvalSeasons{} seasons cannot discriminate between these contracts. The value of the exercise is therefore methodological: a transparent backtest, with its main rules in a saved version of the design that precedes the first stored evaluation results, showing that the public departmental series does not support a choice among these contracts. A credible next step would obtain measured losses or the publisher's construction method for intercensal years (with the \EvalCensusSeason{} census as an anchor), extend the evaluation window as seasons accrue, use a cropland-masked NDVI, use data as available at settlement, and work with independently measured farm, cooperative or departmental loss records.
+
+This Research Brief evaluates hypothetical contracts. It is not a product recommendation and does not assess the commercial or actuarial viability of any insurance scheme. This is not an official product.
+
+Data, sources and their terms are in the repository \citep{gonzalezmasulli2026repo}. This is preliminary research in progress, and results may change.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\appendix
+\section{Additional results}
+
+\begin{table}[h]
+\centering
+\caption{Combined contract's lead in bad seasons: size, mechanics and origin}
+\label{tab:lead}
+\small
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+\multicolumn{2}{l}{\textit{(a) Linear-trend benchmark}} \\
+Cut in mean uncovered loss relative to no cover, \Comb{} (\%) & \UncovCutBadComb \\
+Lead of \Comb{} over \Rain{} (points) & \UncovGapBadRainComb \\
+Lead of \Comb{} over \NDVIc{} (points) & \UncovGapBadNDVIComb \\
+Department-seasons where \Comb{} exceeds the single-contract average & \NJensenViolations \\
+Gain of \Comb{} against the single-contract average (points) & \JensenGainBad \\
+Gap between \NDVIc{} and \Rain{} (points) & \SingleGapBad \\
+\midrule
+\multicolumn{2}{l}{\textit{(b) Origin of the lead over \Rain{} (\% of the lead)}} \\
+\AllocSeasonA{} (common factor) & \AllocShareSeasonA \\
+\AllocSeasonB{} (common factor) & \AllocShareSeasonB \\
+Both common-factor seasons & \AllocShare \\
+\FlagOneSeasonList{} (``(1)'' mark) & \FlagOneShare \\
+Seasons with a common-factor or ``(1)'' mark & \FlaggedShare \\
+\midrule
+\multicolumn{2}{l}{\textit{(c) Other benchmarks and sign test}} \\
+Lead over \Rain{}, training median (points) & \GapBenchMedianRainComb \\
+Lead over \Rain{}, trend without drought-marked seasons (points) & \GapBenchTrendExDroughtRainComb \\
+Bad seasons where \Comb{} and \Rain{} differ (\Comb{} better in all) & \NContribSeasons \\
+Exact one-sided sign test, $p$ & \SignTestP \\
+\bottomrule
+\end{tabular}
+\tablenote{Notes: per cent of a unit sum insured unless stated; simple means over bad-season department-seasons. The lead over \Rain{} equals the averaging gain minus half the gap between the single contracts.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Tail and zero-loss counts by contract}
+\label{tab:tailzero}
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & \Rain & \NDVIc & \Comb \\
+\midrule
+\multicolumn{4}{l}{\textit{(a) Bad seasons: \NTailBad{} tail department-seasons ($L \geq \TailThreshold\%$)}} \\
+Tail department-seasons left entirely unpaid & \NTailUnpaidBadRain & \NTailUnpaidBadNDVI & \NTailUnpaidBadComb \\
+Tail loss uncovered, losses rounded to one decimal (\%) & \TailShareBadRoundRain & \TailShareBadRoundNDVI & \TailShareBadRoundComb \\
+\multicolumn{4}{l}{\textit{(b) All evaluation seasons: \NTailAll{} tail department-seasons}} \\
+Tail department-seasons left entirely unpaid & \NTailUnpaidAllRain & \NTailUnpaidAllNDVI & \NTailUnpaidAllComb \\
+\midrule
+\multicolumn{4}{l}{\textit{(c) Bad seasons: \NZeroLossBad{} department-seasons with $L = 0$}} \\
+Paid department-seasons & \NPaidZeroLossBadRain & \NPaidZeroLossBadNDVI & \NPaidZeroLossBadComb \\
+\multicolumn{4}{l}{\textit{(d) All evaluation seasons: \NZeroLossAll{} department-seasons with $L = 0$}} \\
+Paid department-seasons & \NPaidZeroLossAllRain & \NPaidZeroLossAllNDVI & \NPaidZeroLossAllComb \\
+\bottomrule
+\end{tabular}
+\tablenote{Notes: the tail is classified on the unrounded loss. The bad-season cell closest below the threshold, in \TailNearSeason, has $L = \TailNearLoss\%$; rounding losses to one decimal adds it to the tail (\NTailBadRound{} cells). Total payouts to zero-loss cells are in Table~\ref{tab:main}.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Construction diagnostics of the published departmental yield series}
+\label{tab:construct}
+\small
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+\multicolumn{2}{l}{\textit{(a) Transitions flagged at \CommonFactorTolPct\% (relative range of department ratios)}} \\
+Yield transitions & \NTransitionsYield \\
+Flagged yield transitions & \NCommonYield \\
+Flagged area transitions & \NCommonArea \\
+Yield transitions with all ratios equal (\ExactYieldList) & \NExactYield \\
+Census-marked yield and area cells & \NCensusCells \\
+\midrule
+\multicolumn{2}{l}{\textit{(b) Transitions into bad seasons}} \\
+\AllocFromA{} to \AllocSeasonA: departments & \AllocNDeptA \\
+\AllocFromA{} to \AllocSeasonA: yield change, min.\ to max.\ (\%) & \AllocChgMinA{} to \AllocChgMaxA \\
+\AllocFromB{} to \AllocSeasonB: departments & \AllocNDeptB \\
+\AllocFromB{} to \AllocSeasonB: yield change, min.\ to max.\ (\%) & \AllocChgMinB{} to \AllocChgMaxB \\
+Correlation of losses, \EvalCensusSeason{} and \AllocSeasonB & \LossCorrInherit \\
+\midrule
+\multicolumn{2}{l}{\textit{(c) Chains of almost common factors}} \\
+Flagged steps from \ChainAnchorA{} to \AllocSeasonA & \ChainNStepsA \\
+Relative range of \AllocSeasonA/\ChainAnchorA{} ratios, yield (\%) & \ChainYieldRangeA \\
+Relative range of \AllocSeasonA/\ChainAnchorA{} ratios, area (\%) & \ChainAreaRangeA \\
+Relative range of \ChainEndB/\EvalCensusSeason{} ratios, yield (\%) & \ChainYieldRangeB \\
+Evaluation seasons reached by chains (of \NEvalSeasons) & \NEvalNoOwn \\
+\midrule
+\multicolumn{2}{l}{\textit{(d) Tolerance: flagged transitions into training (of \NTrainTransitions) and evaluation seasons (of \NEvalSeasons)}} \\
+\TolPctOne\%: training / evaluation / all yield transitions & \NCommonTrainTolOne{} / \NCommonEvalTolOne{} / \NCommonYieldTolOne \\
+\TolPctTwo\%: training / evaluation / all yield transitions & \NCommonTrainTolTwo{} / \NCommonEvalTolTwo{} / \NCommonYieldTolTwo \\
+\TolPctFive\%: training / evaluation / all yield transitions & \NCommonTrainTolFive{} / \NCommonEvalTolFive{} / \NCommonYieldTolFive \\
+\midrule
+\multicolumn{2}{l}{\textit{(e) Drought transition, \DroughtTransFrom{} to \DroughtTransTo}} \\
+Departments & \DroughtTransNDept \\
+Yield ratio, min.\ to max. & \DroughtTransMin{} to \DroughtTransMax \\
+Relative range (\%) & \DroughtTransRange \\
+\bottomrule
+\end{tabular}
+\tablenote{Notes: departments with published data in both seasons, including departments outside the sample in panel (b); sample departments in panel (c). Relative range: (max $-$ min)/median of the department ratios. Census-marked cells (\CensusSeasonList) carry the publisher's mark ``\CensusMark''.}
+\end{table}
+
+\FloatBarrier
+\section{What was fixed in advance: chronology}
+\label{app:timeline}
+
+This account rests only on the author's own saved versions of the analysis document and run outputs. They carry no external timestamp and are not distributed with this release, so the sequence cannot be checked from it; they date versions, not decisions. On those records, a version of the document saved on 11 October 2026 precedes the first stored run with evaluation results, made the same day. That version contains items 1, 3 and 5 to 9 of Section~\ref{sec:design}: from the samples and windows to the bad-season rule, the estimands and the single sensitivity.
+
+Two rules are not in that saved version. They appear in the version last saved later the same day, after the first stored run with evaluation results. The first is the support rule (item 2). The stored outputs show a first attempt that stopped before any evaluation metric, because one department lacked training history; the first complete run applied the rule. The second is the rule that selects a single release of the yield series; the saved version instead accepted overlapping releases only when their values were identical. The compared outputs of every stored complete run are identical; the records do not show which results had been seen when either rule was written.
+
+The document does not settle the pooled reading of the tercile trigger (item 4). The first stored complete run already implements it (its compared outputs equal the final ones), but the document does not record the choice. The diagnostics of Section~\ref{sec:posthoc} were added after the results.
+
+
+\end{document}
