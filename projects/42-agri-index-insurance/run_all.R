@@ -5,11 +5,11 @@
 #   Rscript run_all.R                      # default: --from-derived
 #   Rscript run_all.R --source-dir=DIR     # first rebuild data/derived from the
 #                                          # full source files in DIR (see
-#                                          # code/prepare_inputs.R), then run
+#                                          # src/prepare_inputs.R), then run
 #
 # Steps: (optional) prepare inputs -> verify inputs against data/MANIFEST.csv
 # -> analysis -> results/tables and results/figures -> post-hoc diagnostics
-# (code/R/diagnostics.R) -> independent Python
+# (src/R/diagnostics.R) -> independent Python
 # verifier. The analysis uses base R only; renv pins only the test
 # dependencies. The public downloaders in data/download are an audit path
 # and are not run here.
@@ -21,18 +21,18 @@
 # then try to download itself; that happens outside this script.
 
 root <- normalizePath(".", mustWork = TRUE)
-if (!file.exists(file.path(root, "code", "R", "index_insurance.R"))) stop("Run from the project root.")
+if (!file.exists(file.path(root, "src", "R", "index_insurance.R"))) stop("Run from the project root.")
 
 args <- commandArgs(trailingOnly = TRUE)
 source_arg <- grep("^--source-dir=", args, value = TRUE)
 options(stringsAsFactors = FALSE)
-source(file.path(root, "code", "R", "io.R"))
-source(file.path(root, "code", "R", "index_insurance.R"))
-source(file.path(root, "code", "R", "diagnostics.R"))
+source(file.path(root, "src", "R", "io.R"))
+source(file.path(root, "src", "R", "index_insurance.R"))
+source(file.path(root, "src", "R", "diagnostics.R"))
 
 # 1. Optional rebuild of the derived inputs from the full source files.
 if (length(source_arg) || nzchar(Sys.getenv("PAII_SOURCE_DIR"))) {
-  status <- system2(file.path(R.home("bin"), "Rscript"), c(file.path("code", "prepare_inputs.R"), source_arg))
+  status <- system2(file.path(R.home("bin"), "Rscript"), c(file.path("src", "prepare_inputs.R"), source_arg))
   if (status != 0) stop("prepare_inputs.R failed")
 } else {
   message("run_all: --from-derived (using data/derived as distributed)")
@@ -65,7 +65,7 @@ for (nm in c("calendar_validation", "mag_source_selection", "department_support"
 }
 # Post-hoc diagnostics (v1.1.0; not part of the pre-specified contract):
 # construction of the published MAG series and sensitivity of the primary
-# estimand to the loss benchmark. See code/R/diagnostics.R.
+# estimand to the loss benchmark. See src/R/diagnostics.R.
 diag <- run_diagnostics(res, inputs)
 for (nm in names(diag)) write_table(diag[[nm]], tab, paste0(nm, ".csv"))
 save_figure(res$metrics_summary, file.path(fig, "tail_protection_bad_seasons.png"),
@@ -84,7 +84,7 @@ cat("Analysis done: training", res$n_train, "evaluation", res$n_eval, "departmen
 # 5. Independent verifier (Python standard library).
 py <- Sys.which("python3")
 if (nzchar(py)) {
-  status <- system2(py, c("-I", file.path("code", "verify_independent.py"), "--root", shQuote(root)))
+  status <- system2(py, c("-I", file.path("src", "verify_independent.py"), "--root", shQuote(root)))
   if (status != 0) stop("Independent verifier failed")
 } else {
   message("run_all: python3 not found; independent verifier NOT run")

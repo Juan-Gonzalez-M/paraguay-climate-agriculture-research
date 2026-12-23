@@ -1,0 +1,8 @@
+# Raw downloads (PAM JSON, IBGE mesh) are not versioned; their SHA-256 and retrieval dates are in SPEC_pam_validation.md.
+raw/
+# Tidy PAM table: rebuilt by code/q2_02_panel.R; not redistributed (terms not verified).
+pam_tidy.csv
+geo/
+*.rds
+# Municipalities by microregion (IBGE localidades API); not redistributed (terms not verified).
+ibge_microregion_membership.csv

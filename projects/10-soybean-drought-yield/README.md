@@ -90,7 +90,7 @@ and the source does not say which of the two happened.
 **Sample sensitivities**
 (`results/sensibilidad/asignacion_mag_reestimacion.csv`,
 `results/sensibilidad/asignacion_mag_variantes.csv`,
-`code/sensibilidad_asignacion_mag.R`). Under the 1% screen, the pooled
+`src/sensibilidad_asignacion_mag.R`). Under the 1% screen, the pooled
 December–February slope falls from 17.9 [8.9; 26.8] to 10.1 [−6.4; 26.5]. The
 latter interval includes zero. Under the strict screen the pooled slope is
 17.3 [8.8; 25.9]. The November–January pooled estimate under the 1% screen is
@@ -253,9 +253,11 @@ Coefficients in 100 × log yield per unit of the negative part of the index
 - The drought coefficient is of similar size in both windows. Estimated
   without the extreme 2021/22 season, the November–January coefficient is
   smaller and its interval includes zero. For December–February it is 16.0
-  [4.5; 27.4] without 2021/22, but 7.44 [1.65; 13.22] without the three
-  drought episodes, and with season fixed effects no single-season deletion
-  gives an interval that excludes zero except dropping 2024/25
+  [4.5; 27.4] without 2021/22 and 12.3 [−0.4; 24.9] without 2023/24, the only
+  one of the 18 pooled single-season deletions whose interval includes zero.
+  The pooled slope is 7.44 [1.65; 13.22] without the three drought episodes,
+  and with season fixed effects no single-season deletion gives an interval
+  that excludes zero except dropping 2024/25
   (`results/sensibilidad/eliminacion_campania.csv`).
 - In this table the heat-day coefficient is negative in every specification
   and none of its intervals excludes zero. Weighting by the previous season's
@@ -326,11 +328,11 @@ season by season, to SPEI equal to zero and heat days at their departmental
 mean, with delta-method intervals that propagate only the coefficient
 uncertainty of this model. Positive values are tonnes that the model
 attributes to observed climate. The code computes
-`Σ area × yield / 1000 × (exp(−effect/100) − 1)` (`code/sequia_soja_v3.R`,
+`Σ area × yield / 1000 × (exp(−effect/100) − 1)` (`src/sequia_soja_v3.R`,
 lines 117–118): area is in hectares and yield in kg/ha, so the division by
 1000 converts kilograms to tonnes. The v1 specification wrote the
 factor as `1 − exp(−effect/100)`, with the opposite sign (see
-`CHANGELOG.md`). The adjustment was not validated against independent loss
+`CHANGELOG.md` at the repository root). The adjustment was not validated against independent loss
 data and is not an estimate of physical losses or of an exogenous shock: it
 reaches 4.06 million tonnes (78% of observed production) in 2021/22, and
 22.5% of observed production in 2013/14, a season with a high harvest.
@@ -338,10 +340,11 @@ reaches 4.06 million tonnes (78% of observed production) in 2021/22, and
 ## Limits
 
 - Only 18 seasons. Without 2021/22 the pooled December–February slope is
-  still 16.0 [4.5; 27.4], an interval that excludes zero; what depends on
-  2021/22 is the retrospective prediction gain and the November–January
-  window (10.8 [−5.5; 27.1] without it). Eleven target seasons are too few to separate the models
-  precisely.
+  still 16.0 [4.5; 27.4], an interval that excludes zero. Without 2023/24 it is
+  12.3 [−0.4; 24.9], the only one of the 18 single-season deletions whose
+  interval includes zero. What depends on 2021/22 is the retrospective
+  prediction gain and the November–January window (10.8 [−5.5; 27.1] without
+  it). Eleven target seasons are too few to separate the models precisely.
 - This is not real time. The expanding window uses the target season's own
   in-season climate. SPEI is calibrated on 1991–2020, soil moisture is
   standardised on the 1990/91–2019/20 seasons and NDVI on the 2000/01–2019/20
@@ -372,7 +375,7 @@ reaches 4.06 million tonnes (78% of observed production) in 2021/22, and
   run but after seeing the previous results. The expanding-window test (v4)
   was added because the leave-one-out check used future seasons.
 - Validation is by the author, plus a
-  computational re-implementation in Python (`code/verify_independent.py`),
+  computational re-implementation in Python (`src/verify_independent.py`),
   written from the specifications without reading the R code. It rebuilds the
   panel, re-estimates OLS and checks the aggregate v4 metrics; it does not
   cover individual predictions, the Driscoll–Kraay inference or the implied
@@ -409,18 +412,18 @@ Then:
 
 ```sh
 sh run_all.sh results/_runs/check
-python3 code/check_parity.py --release results/_runs/check results
+python3 src/check_parity.py --release results/_runs/check results
 ```
 
 `run_all.sh` checks `data/derived/` against `data/MANIFEST.csv`, runs v3 and
-v4 unchanged (`code/sequia_soja_v3.R`, `code/ventana_expansiva_v4.R`), runs
-the release sensitivities (`code/sensibilidad_campania.R`, written for this
+v4 unchanged (`src/sequia_soja_v3.R`, `src/ventana_expansiva_v4.R`), runs
+the release sensitivities (`src/sensibilidad_campania.R`, written for this
 release and not part of the research record: pooled vs season fixed effects,
 season deletion, R1/R2/R4 of v1, t17 intervals and the two objectives of the
 v4 comparison; it re-runs v3 in a temporary folder and stops unless it
 reproduces the published panel and coefficients), runs the MAG
-common-factor diagnostic and re-estimation (`code/diagnostico_asignacion_mag.R`,
-`code/sensibilidad_asignacion_mag.R`, also written for this release; the
+common-factor diagnostic and re-estimation (`src/diagnostico_asignacion_mag.R`,
+`src/sensibilidad_asignacion_mag.R`, also written for this release; the
 second re-runs v3 with the same check, validates the diagnostic and re-runs it
 on the same MAG input, and adds the partial-allocation, area, joint and union
 sensitivities and the adjacent-season differences regression), and runs the Python
@@ -436,20 +439,20 @@ matplotlib and a failure there does not make the run fail.
 files; this release uses the row filters in `data/derived/`. Run from the
 filters, the 18 CSV outputs are byte-identical to those of the original runs
 of 2026-09-29 (v3) and 2026-10-04 (v4): `results/PARITY.json`, checked on
-2026-11-29 against the current `data/derived/`. The nine CSV files in
+2026-11-29 against the current `data/derived/`. The 11 CSV files in
 `results/sensibilidad/` postdate the original runs; `check_parity.py`
-compares them in two groups (the five release sensitivities and the four
-MAG common-factor files). Against the original runs a group may be absent on
+compares them in three groups (the five release sensitivities, the four
+MAG common-factor files and two later MAG files). Against the original runs a group may be absent on
 one side and is then listed as unpaired; with `--release`, the comparison of a
 fresh run with `results/`, every group, the MAG group included, must be present
 on both sides. The ERA5-Land
 file later gained two variables that this analysis does not use. Without
 them, it has exactly the SHA-256 recorded by the original runs
-(`code/build_derived.py` checks this before writing).
+(`src/build_derived.py` checks this before writing).
 
 ## Files
 
-- `code/`: the two analysis scripts, unchanged from the research record (their
+- `src/`: the two analysis scripts, unchanged from the research record (their
   SHA-256 match the original runs); `sensibilidad_campania.R` (release
   sensitivities, new); `diagnostico_asignacion_mag.R` and
   `sensibilidad_asignacion_mag.R` (MAG common-factor transitions, new); `build_derived.py` (provenance of the

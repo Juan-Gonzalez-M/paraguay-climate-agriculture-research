@@ -1,7 +1,7 @@
 # Rain, vegetation, or both? Index insurance for Paraguayan soybean
 
 > **Project 42 of [paraguay-climate-agriculture-research](../../): preliminary
-> research in progress.** Since v1.1.0 this project lives in the theme
+> research in progress.** Since 2026-11-29 this project lives in the theme
 > repository; v1.0.0 remains in its original repository,
 > [paraguay-agri-index-insurance](https://github.com/Juan-Gonzalez-M/paraguay-agri-index-insurance).
 > Commands below run from this folder.
@@ -37,10 +37,9 @@ the publisher. The MAG's statistical summary for 2013/14 (MAG–DCEA,
 *Síntesis Estadística 2013/2014*, p. 5) states that the departmental
 breakdown was set from weights of the 2008 National Agricultural Census
 (CAN 2008); that this produces the common factors is our reading. The nominal advantage of the combined contract over the
-rainfall contract comes entirely from such seasons and from a season with an
-unexplained publisher mark "(1)". With this series, in this sample and with
-this loss measure, an evaluation of these contracts cannot tell them apart
-with confidence. The contribution
+rainfall contract comes mostly from such seasons (59%), and the rest from a single one, 2024/25,
+whose figures the publisher bases on a farm survey. With this series, in this sample and with
+this loss measure, an evaluation of these contracts cannot tell them apart with confidence. The contribution
 is the diagnosis of the series and a reproducible evaluation framework (see
 "What drives the result" below).
 
@@ -61,9 +60,9 @@ yield trend. Everything is then evaluated, without recalibration, on
 
 ## Nominal result (linear-trend loss benchmark)
 
-Read these figures with the diagnostics below: the seasons that drive them
-largely reproduce an earlier season's departmental pattern or carry an
-unexplained mark. Bad
+Read these figures with the diagnostics below: two of the three
+seasons that separate the contracts largely reproduce an earlier season's
+departmental pattern, and the third is a single season based on a survey. Bad
 seasons are those with an area-weighted mean loss of at least 10%:
 2018/19, 2021/22, 2022/23 and 2024/25 (44 department-seasons, 11 departments).
 
@@ -80,7 +79,7 @@ Rain by **0.77 percentage points of the sum insured** (10.69 against
 evaluation is retrospective (current archive versions of CHIRPS and MODIS,
 whose availability at settlement is not verified; the NDVI averages over all
 land cover, with no crop mask) and no formal inference was attempted
-(Research Brief, Section "Limitations").
+(Research Brief, Section "Limits").
 
 Combined has the lowest mean uncovered loss in bad seasons, the
 pre-specified primary criterion, but it does **not** dominate: NDVI leaves a
@@ -141,7 +140,9 @@ pre-specified contract.
   departments outside the sample) change by between −24.1% and −23.5%; from
   2021/22 to 2022/23 those of all 16 by between +91.5% and +91.7%. These two
   seasons account for 59% of Combined's margin over Rain, 2024/25 (every
-  cell carries the publisher mark "(1)" without a note) for 41%, and 2021/22
+  cell marked "(1)": based on the 2025 National Agricultural Survey for the
+  Eastern Region, according to another edition of the series; see
+  `DATA_SOURCES.md`) for 41%, and 2021/22
   for nothing.
 - **Cumulative chains.** Consecutive common-factor transitions accumulate:
   2018/19 is reached by four consecutive flagged transitions (yield and
@@ -151,15 +152,15 @@ pre-specified contract.
   2014/15 pattern against trends fitted on those years. Likewise 2023/24 is
   the 2021/22 pattern times almost one factor (0.004%). Only 2019/20,
   2020/21, 2021/22 and 2024/25 are their own anchors; among the bad seasons
-  where the contracts differ, only 2024/25, marked "(1)", is.
+  where the contracts differ, only 2024/25, based on a survey, is.
 - **Census marks.** All 34 yield and area cells of 2007/08 and 2021/22 carry
   the publisher mark "Datos del Censo 2007/08, 2021/22" (census data;
   column `flag` of `data/derived/mag_soy_department.csv`). 2021/22 is the
   only evaluation campaign with census-marked data, and there the contracts
-  tie. Hence **100% of Combined's margin over Rain comes from seasons with a
-  common-factor or "(1)" mark**, and every bad season carries a publisher
-  mark (census, "(1)") or a common-factor transition detected by this study;
-  only 2019/20 and 2020/21 carry neither, and neither is bad (2019/20 has an
+  tie. Hence **59% of Combined's margin over Rain comes from two seasons
+  reached by a common factor, and the other 41% from a single season based on
+  a survey**. Only 2019/20 and 2020/21 carry neither a publisher mark nor a
+  common-factor transition detected by this study, and neither is bad (2019/20 has an
   empty yield cell for PY-03, outside the sample because of its incomplete
   history). Every 2022/23
   yield is the 2021/22 yield times almost the same factor, so the relative
@@ -205,13 +206,51 @@ and `data/derived/mag_soy_department.csv` (macros in `paper/numbers.tex`). The R
 reported result tables and numerical summaries from the results CSVs. The
 generator also encodes fixed design constants.
 
-- Research Brief (14 pages): [`paper/note.pdf`](paper/note.pdf)
-- Slides (17 + 3 backup): [`slides/slides.pdf`](slides/slides.pdf)
+- Research Brief (10 pages): [`paper/note.pdf`](paper/note.pdf)
+- Slides (14 pages, appendix included): [`slides/slides.pdf`](slides/slides.pdf)
 - Methodology, including an English translation of the dated analysis
   contract: [`docs/methodology.md`](docs/methodology.md)
 
 These are hypothetical contracts on departmental aggregates: not a product,
 pricing or policy recommendation. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.
+
+## Validation of the departmental series (in progress)
+
+The weak point of the backtest is its yield series. In 7 of 17 transitions,
+the departmental yields of the Ministerio de Agricultura y Ganadería (MAG)
+move by almost the same factor. A backtest on such data cannot rank
+contracts, and it cannot show that the ranking would change with measured
+departmental yields. The validation addresses this in three
+steps fixed in a protocol dated by the author, with no external timestamp; the protocol, its deviations, code and results are in
+[`validation/`](validation/).
+
+- **Reconstruction of the MAG breakdown (primary).** Each season's
+  departmental area and production are checked against the departmental
+  shares of earlier seasons, within the rounding of the published cells. The
+  pre-specified verdict is mixed. The first of the 18 seasons, 2007/08, is the reference. Four reproduce an earlier
+  season's shares exactly, five show departmental variation of their own, and
+  one is partial: in the 2008/09 drought, production follows the 2007/08
+  shares and area does not. Seven are indeterminate, six of them very close
+  to an exact reproduction. Two of the nine evaluation seasons are exact
+  reproductions. Production is rebuilt here as yield times area and the
+  rounding is inferred from the derived file, so "exact" means within that
+  tolerance; with twice the tolerance the counts are six of 18 and four of
+  nine, and the verdict is still mixed.
+- **Concordance with Brazilian border municipalities.** Local yield
+  deviations in the MAG departments are compared with those of neighbouring
+  Brazilian microregions in the IBGE municipal crop survey (Produção Agrícola
+  Municipal, PAM). The calibration check of the test failed, so this step is
+  descriptive only. The Brazilian series shows no common-factor pattern, and
+  the concordance rests mostly on the 2021/22 season.
+- **Cost of choosing a contract on allocated yields.** This step, not yet
+  run, would rank the contracts on Brazilian area yields measured
+  municipality by municipality and again on an allocated version of the same
+  yields, and then measure the uncovered loss of the contract chosen with the
+  allocated data. It needs climate indices for the Brazilian municipalities.
+
+Until the third step is run, the conclusion above stands: the result is
+methodological, and the series cannot tell the contracts apart with
+confidence.
 
 ## Reproduce
 
@@ -233,10 +272,10 @@ This checks the four input files in `data/derived/` against their SHA-256 in
 `data/MANIFEST.csv`, runs the analysis, writes every table in
 `results/tables/` and the figure in `results/figures/`, and runs an
 independent Python re-computation of the contracts, payouts, losses and
-every headline metric (`code/verify_independent.py`). It takes a few seconds.
+the summary metrics (`src/verify_independent.py`). It takes a few seconds.
 If `python3` is not found, `run_all.R` skips the verifier, prints
 "independent verifier NOT run" and still exits successfully; in that case run
-`python3 -I code/verify_independent.py --root .` separately before relying on
+`python3 -I src/verify_independent.py --root .` separately before relying on
 the results.
 
 Tests use synthetic data only and need `testthat`, pinned in `renv.lock`.
@@ -244,7 +283,7 @@ Restoring it needs network access the first time (renv and the packages are
 downloaded from CRAN); after that the tests run offline:
 
     Rscript -e 'renv::restore()'
-    Rscript -e 'testthat::test_dir("tests/testthat")'
+    LANG=en_US.UTF-8 Rscript -e 'testthat::test_dir("tests/testthat")'
 
 Rebuild the Research Brief and the slides from `results/` (needs `latexmk` and a TeX
 distribution with Beamer):
@@ -252,13 +291,13 @@ distribution with Beamer):
     bash paper/build.sh
 
 Pre-publication safety checks (paths, e-mail addresses, metadata, residue
-files): `bash checks/check_public_safety.sh`. Maintainers can add their own
+files): `bash tests/check_public_safety.sh`. Maintainers can add their own
 patterns, kept outside the repository, with `PAII_PRIVATE_PATTERNS=FILE`.
 
 ### Parity with the original run
 
 The original implementation used Spanish labels. A comparison recorded on
-2026-11-28 (`results/PARITY_REPORT.md`, made with `code/check_parity.R`) found
+2026-11-28 (`results/PARITY_REPORT.md`, made with `src/check_parity.R`) found
 all 13 tables of a stored reference run of that implementation reproduced with a
 maximum absolute difference of 0 (tolerance fixed in advance: 1e-10). This is
 a recorded result, not something a clone can re-check: the reference run and
@@ -289,13 +328,13 @@ Paths are relative to this project's folder.
 | Path | Content |
 |---|---|
 | `run_all.R` | Entry point: inputs → analysis → results → verifier |
-| `code/` | Analysis functions (`R/`), input preparation, parity check, Python verifier |
+| `src/` | Analysis functions (`R/`), input preparation, parity check, Python verifier |
 | `data/` | Derived inputs, `MANIFEST.csv` with SHA-256, downloaders |
 | `results/` | Tables, figure, parity report |
 | `paper/`, `slides/` | Research Brief and slides (LaTeX sources and PDFs) |
 | `docs/` | Methodology and column dictionary |
-| `tests/` | `testthat` tests on synthetic data |
-| `checks/` | Pre-publication safety checks |
+| `validation/` | Dated specification, deviations, code and results of the check of the departmental yields |
+| `tests/` | `testthat` tests on synthetic data (`testthat/`) and pre-publication safety checks (`check_public_safety.sh`) |
 
 ## Data and licenses
 

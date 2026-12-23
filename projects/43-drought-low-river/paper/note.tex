@@ -1,0 +1,192 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{style/pubnote}
+\usepackage{threeparttable}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{url}
+\def\UrlBreaks{\do\/}\def\UrlBigBreaks{}\Urlmuskip=0mu plus 1mu
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Drought or Low River? Soybean Harvests and the Paraguay River since 1981},pdfauthor={Juan Manuel Gonzalez Masulli},pdfcreator={LaTeX},pdfproducer={pdfTeX}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\input{numbers.tex}
+\makeatletter\let\inputrows\@@input\makeatother
+
+\renewcommand{\pubtitle}{Drought or Low River? Soybean Harvests and the Paraguay River since 1981}
+\renewcommand{\pubshorttitle}{Research Brief. Drought or low river?}
+\renewcommand{\pubauthor}{Juan Manuel Gonzalez Masulli}
+\renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
+\renewcommand{\pubaffiliation}{Asunción, Paraguay}
+\renewcommand{\pubdate}{Preliminary Research Brief, December 2026}
+\renewcommand{\pubjel}{Q54, Q17, Q11}
+\renewcommand{\pubkeywords}{drought, river levels, soybean exports, inland navigation, Paraguay}
+\renewcommand{\pubdisclaimer}{The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.}
+
+\begin{document}
+\pubabstract{When Paraguay's soybean exports collapse, two culprits are usually named together: a drought that ruins the harvest and a low Paraguay River that keeps barges from sailing. They tend to arrive together, which makes it hard to tell whether the crop was lost or only held back. This brief sets a climate-based drought and a river-based low-water spell side by side since 1981 and finds a lopsided pattern. Under the main definitions, both of the severe droughts in the period, in 2012 and 2022, came with a low river, while the river ran low \nRiverOnlyWord{} times without a drought. In the two drought years the harvest itself fell by about half, and grain exports over twelve months, relative to that year's production, do not point to a large postponement; in years of low river alone, that ratio was about the same as in normal years. The evidence is descriptive and rests on two episodes; it is compatible with most of the large export losses coming from the lost harvest rather than from the river, but a postponement cannot be ruled out or measured.}
+\makepubcover
+
+\section{Question and summary}
+
+Paraguay ships soybean grain by barge down the Paraguay and Paraná rivers. In 2012 and again in 2022 a drought cut the harvest while the river at Asunción fell well below its usual level, and exports dropped sharply. These two shocks reach exports through different channels. A drought destroys output, so the exports are largely lost. A low river raises freight costs and limits barge loads, so the exports may only be delayed. Telling the two apart matters for reading the trade and growth figures in a bad year, and for judging how much of the loss returns the following year.
+
+This brief asks a narrower, descriptive question: how often have droughts and low-river spells coincided since 1981, and in the years when they did, did the soybean crop disappear or did it wait? The answer has three parts. First, under the main definitions every severe drought in the period came with a low river (one of them does not under some alternative definitions), but most low-river spells came without a drought, so the two shocks cannot be separated where they overlap (Section~\ref{sec:coincide}). Second, in both drought years the harvest itself fell by about half, and the timing of exports does not reveal a large postponement (Section~\ref{sec:soy}). Third, in years with a low river but no drought, grain exports relative to that year's production were about the same as in normal years: slightly lower over three months, slightly higher over twelve (Section~\ref{sec:lowriver}).
+
+\section{Data and definitions}
+
+Drought is defined from the climate, not from yields, so that it is not mechanically tied to the harvest. A campaign, from September to August, is dry when the three-month Standardized Precipitation Evapotranspiration Index \citep{vicenteserrano2010} for February, averaged over the four main soybean departments with fixed area weights, is at or below $-1.5$. Of the \nCampaigns{} campaigns ending in \firstCampaign{} or later, \nDroughtCampaigns{} meet this threshold: 2012 and 2022.
+
+A low river is defined from the daily level of the Paraguay River at Asunción. A spell counts when the level stays below its seasonal 10th percentile, computed over 1991--2020, for at least 30 consecutive days between February and August, the months when most grain exports are shipped. Spells less than 60 days apart are merged, and a drought and a low-river spell 365 days apart or less form a single mixed episode. These rules were written before the river series was opened, and alternative definitions are reported in the appendix.
+
+For soybeans, the brief compares production with monthly exports of soybean grain in the marketing year that starts in February of the harvest year. The export ratio used below divides the exports of the first three, six or twelve months of the marketing year by that year's production. It is not the share of a given crop that was shipped, because the harvest of origin of each shipment is not observed. Two production estimates are available, a national one and an international one, and they differ in 2022, so both are shown. The national series is used where it exists; for two of the normal harvests (\usdaNormalYears{}) only the international estimate is available, so the reference median mixes the two (it is \magOnlyTwelve{} percent at twelve months using only the \nMagNormal{} years with the national estimate, against \refTwelve{} percent for all). Exports of meal and oil, crushing and stocks are not observed. Data, sources and their terms are in the repository \citep{gonzalezmasulli2026repo}.
+
+\section{Results}
+
+\subsection{Droughts came with a low river, but not the other way round}\label{sec:coincide}
+
+Figure~\ref{fig:timeline} sets the climate and the river side by side. Since 1981 the main definitions produce \nMixed{} mixed episodes, \nRiverOnly{} episodes of low river only, and \nDroughtOnly{} of drought only (Table~\ref{tab:blocks}). The pattern is lopsided: no severe drought arrived on a normal river, while the river often ran low in years without a severe drought. Climate and river move together, with a correlation of \corZero{} between the index and the river anomaly in the same month, yet the river also responds to rain far upstream, outside the soybean belt.
+
+\begin{figure}[htbp]
+\includegraphics{figures/fig_timeline.pdf}
+\caption{Climate in the soybean belt and the Paraguay River at Asunción, 1981--2026. Top: three-month SPEI averaged over the four main soybean departments; the drought definition uses only the February value, marked with dots in the two dry campaigns. Bottom: monthly mean of the daily river level. Shaded bands are the episodes in Table~\ref{tab:blocks}. The dotted line marks 2020, after which the gauge datum is unconfirmed (Section~\ref{sec:limits}).}
+\label{fig:timeline}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Drought and low-river episodes since 1981, main definitions}
+\label{tab:blocks}
+\begin{threeparttable}
+\small
+\begin{tabular}{lllrrcr}
+\toprule
+Type & Start & End & Days & Min.\ level & Dry & February \\
+ & & & & (m) & campaign & SPEI-3 \\
+\midrule
+\inputrows tab_blocks.tex 
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Episodes merge low-river spells less than 60 days apart and a drought and a spell 365 days apart or less. Days and minimum level refer to the river. $^{a}$~Still open on the last date of the series, \lastDate{}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Across definitions, low-river episodes without a drought outnumber the mixed ones, except with the mildest drought threshold (SPEI at or below $-1.0$), where most come with a drought. The coincidence of 2012 with a low river is more fragile: with a stricter 5th percentile, with a 60-day rule for March to August, or with a gauge further downstream (Pilar), 2012 becomes a drought without a low river (2022 stays mixed in all three). In all \nDefinitions{} combinations in Table~\ref{tab:definitions}, droughts without a low river are at most \maxDroughtOnly{}, so the effect of a drought cannot be told apart from that of the river with these episodes. The other two counts do vary: episodes of low river only range from \minRiverOnly{} to \maxRiverOnly{} and mixed ones from \minMixed{} to \maxMixed{}. Of the \nRiverOnlyWord{} episodes of low river only in Table~\ref{tab:blocks}, \nRiverOnlyRecentWord{} begin in 2020 or later, which is precisely the period affected by the gauge caveat discussed in Section~\ref{sec:limits}.
+
+\subsection{In the drought years, the harvest was lost}\label{sec:soy}
+
+The two drought years look alike in the field: in both, production fell by about half from the year before (Figure~\ref{fig:soy}). Grain exports fell too, but the question is whether they fell by more than the harvest, which would be compatible with a delay, or roughly in line with it. Table~\ref{tab:soy} answers this with the export ratio, grain exports over twelve months divided by that year's production, which in normal years has a median of \refTwelve{} percent.
+
+\begin{figure}[htbp]
+\includegraphics{figures/fig_soy.pdf}
+\caption{Soybean production and grain exports by harvest, 2004--2025. Exports are those of the twelve months from February of the harvest year. Production is the national estimate, except for 2004--2007, when only the international one is available; Table~\ref{tab:soy} shows both for the harvests around the droughts.}
+\label{fig:soy}
+\end{figure}
+
+In 2012 the export ratio rose above its normal level and returned to normal the next year, so the ratios do not indicate a backlog. In 2022 the ratio fell to \shareTwentyTwo{} percent and rose well above normal in 2023, which is compatible with some delay. Its size is uncertain: applying the normal ratio to the 2022 harvest leaves a gap of \gapLow{} to \gapHigh{} million tonnes depending on the production estimate, against a fall in exports of \expDropTwentyTwo{} million tonnes. This is not a bound, because it assumes that exports would have kept the normal ratio and because crushing, stocks and the harvest of origin of the 2023 shipments are not observed.
+
+\begin{table}[htbp]
+\caption{Soybean harvests around the two droughts}
+\label{tab:soy}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Production (Mt)} & Grain exports & \multicolumn{3}{c}{Exports / production (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-7}
+Harvest & National & Intl. & 12 months (Mt) & 3 months & 12 months & 12 m., intl. \\
+\midrule
+\inputrows tab_soy.tex 
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Exports of soybean grain in the marketing year from February of the harvest year to the following January. Ratios divide the exports of three or twelve months by that year's production; the first two use the national estimate (the international one where it is missing: \usdaNormalYears{}) and the last one (intl.)\ the international estimate. Normal harvests are the \nNormal{} years from 2004 to 2025 with no drought under any definition and no low river from February to July.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Similar twelve-month export ratios in low-river and normal years}\label{sec:lowriver}
+
+If a low river alone held exports back, the years when it ran low during the shipping season without a drought should show a lower export ratio. Here the season is February to July, the first half of the marketing year, when most of the year's grain exports are shipped and a delay would push grain into later months. Table~\ref{tab:lowriver} does not show a clearly lower ratio. In the \nLowRiverYears{} harvests with a low river in those months and no drought under any definition, the median ratio over three months was slightly lower than that of normal years (\lowRiverThree{} against \normalThree{} percent) but inside their usual range, and over twelve months it was slightly higher. Three other harvests with a low river, \excludedLooser{}, are left out because they count as dry under a looser drought threshold. Annual ratios can hide a delay of a few weeks, so the comparison speaks to large export losses, not to timing within the year or to freight costs. Four of the five low-river harvests are from 2020 or later, while all the normal ones are earlier, so the comparison also mixes periods and depends on the gauge datum. Classifying the low-river years with a gauge further downstream leaves \nLowRiverAltWord{} such harvests, all from 2020 or later and two of them inside the mixed episode of the 2022 drought. The reading does not change, on less evidence: a ratio of \lowRiverAltTwelve{} percent over twelve months against \normalAltTwelve{} in normal years, and \lowRiverAltThree{} against \normalAltThree{} over three (Table~\ref{tab:soygauge}).
+
+\begin{table}[htbp]
+\caption{Grain exports relative to that year's production in years with a low river and no drought (\%)}
+\label{tab:lowriver}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Harvest & 3 months & 6 months & 12 months \\
+\midrule
+\inputrows tab_lowriver.tex 
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Harvests from 2004 to 2025 with a low river (main definition) between February and July of the marketing year and no drought under any definition in Table~\ref{tab:definitions}. Production is the national estimate, except for two of the normal harvests (\usdaNormalYears{}), which use the international one. $^{a}$~Inside a mixed episode of Table~\ref{tab:blocks}, so not independent of the drought years.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Limits}\label{sec:limits}
+
+The first limit is the number of episodes. With two droughts, both on a low river under the main definitions, the brief describes rather than estimates, and no causal effect of either shock is claimed. The second is what is not observed. Crushing, stocks, meal and oil exports, the route and port of each shipment and freight rates are all missing, so a delay could be absorbed by crushing or storage without appearing in grain exports, and the annual data say nothing about freight costs.
+
+The third limit concerns the river gauge itself. Relative to a gauge further downstream, the level at Asunción reads lower in every year from 2020 onwards, as it also did in 2009--2017. The step between the five-year periods around 2019--2021 is \stepLow{} to \stepHigh{} metres. This could be a change in the gauge datum or in the river bed, or a real change in the river, and the data cannot separate them; confirmation of the datum is pending. Because most recent low-river episodes, including the record low of \minLevel{} metres in \minLevelYear{}, fall in the period since 2020, they should be read with caution until the datum is confirmed.
+
+\section{Conclusion}
+
+Droughts and low rivers travel together in Paraguay, but the overlap runs one way: under the main definitions, the two severe droughts since 1981 arrived with a low river, while the river ran low many times without a drought. In both drought years the soybean harvest was cut by about half. The fall in production is compatible with a large part of the fall in exports, and the timing of grain exports does not reveal a large postponement; in 2022 a delay is possible, and the illustrative gap is small relative to the fall, but its true size cannot be measured here. In years when only the river was low, grain exports over twelve months, relative to that year's production, were not lower than in normal years. Separating the two shocks would require monthly shipments by route and a confirmed gauge datum, and with only two drought episodes, the conclusion remains descriptive.
+
+\clearpage
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Appendix}
+
+\begin{table}[htbp]
+\caption{Number of episodes since 1981 under alternative definitions}
+\label{tab:definitions}
+\begin{threeparttable}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Drought definition & Low-river definition & Drought only & Low river only & Mixed \\
+\midrule
+\inputrows tab_definitions.tex 
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item The first row is the main definition. Unless stated, a low river is 30 consecutive days below the seasonal 10th percentile at Asunción between February and August, and a drought is a February SPEI-3 at or below the stated threshold. The 60-day rule counts days within a year, not necessarily consecutive. ``Trimmed'' dates each low-river spell by its qualifying runs within the window rather than by the whole merged spell.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Grain exports relative to that year's production, by gauge used to classify low-river years (\%)}
+\label{tab:soygauge}
+\begin{threeparttable}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Harvests, 2004--2025 & Gauge & Number & 3 months & 6 months & 12 months & 12 m., intl. \\
+\midrule
+\inputrows tab_soy_gauge.tex 
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Same rule and same exclusions as Table~\ref{tab:lowriver}, with the 10th percentile of each gauge. The last column uses the international production estimate. With Pilar, 2013 and 2023 move from low river to normal and no other harvest changes group, so the low-river harvests are 2020, 2021 and 2024. The first two fall inside the mixed episode of the 2022 drought, which with Pilar runs from February 2020 to October 2022, so only 2024 is separate from a drought under the main definition. This comparison was added after the result with the Asunci\'on gauge was known.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\end{document}

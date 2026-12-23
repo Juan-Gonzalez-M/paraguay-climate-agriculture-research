@@ -1,0 +1,125 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{style/beamerthemepub}
+\hypersetup{pdftitle={Drought or Low River? Soybean Harvests and the Paraguay River since 1981},pdfauthor={Juan Manuel Gonzalez Masulli},pdfcreator={LaTeX},pdfproducer={pdfTeX}}
+
+\input{../paper/numbers.tex}
+\makeatletter\let\inputrows\@@input\makeatother
+\newcommand{\fig}[1]{\includegraphics{../paper/figures/#1}}
+\newcommand{\src}[1]{\vfill{\scriptsize\color{pubmuted}\raggedright#1\par}}
+% Source line with a discreet button, bottom right, to an appendix section: \srcgo{target}{A1}{text}.
+\newcommand{\srcgo}[3]{\vfill{\scriptsize\color{pubmuted}\parbox[b]{0.9\linewidth}{\raggedright#3}\hfill\hyperlink{#1}{\beamergotobutton{#2}}\par}}
+% Return button on the first slide of each appendix section.
+\newcommand{\back}[1]{\vfill{\scriptsize\hfill\hyperlink{#1}{\beamerreturnbutton{Back}}\par}}
+
+\title{Drought or Low River?}
+\subtitle{Soybean Harvests and the Paraguay River since 1981}
+\author{Juan Manuel Gonzalez Masulli}
+\renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
+\institute{Asunción, Paraguay}
+\date{Preliminary Research Brief, December 2026}
+\renewcommand{\pubshorttitle}{Research Brief. Drought or low river?}
+
+\begin{document}
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\vfill
+{\scriptsize\color{pubmuted} Preliminary research; descriptive, not causal. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.\par}
+\end{frame}
+
+\begin{frame}{When soybean exports collapse, two culprits arrive together}
+\begin{itemize}
+\item Soybean grain is shipped by barge down the Paraguay River.
+\item A \textbf{drought} destroys output: the exports are largely lost.
+\item A \textbf{low river} raises freight costs and limits loads: the exports may only be delayed.
+\end{itemize}
+\vspace{1em}
+\textbf{Question.} How often have the two coincided since 1981, and in those years did the crop disappear or did it wait?
+\src{Descriptive brief: climate-based drought and river-based low water, with definitions fixed before the river data were examined.}
+\end{frame}
+
+\begin{frame}[label=main]{Main definition: both droughts came with a low river; not the reverse}
+\centering\fig{fig_timeline_slides.pdf}
+\srcgo{A1}{A1}{Top: SPEI-3 in the soybean belt; only February counts (dots). Bottom: river at Asunción. Bands: main definition. In 3 of the \nDefinitions{} definitions (A1), 2012 becomes a drought without a low river.}
+\end{frame}
+
+\begin{frame}[label=soy]{In 2012 and 2022 the harvest itself fell by about half}
+\vspace{-3pt}\centering\fig{fig_soy_slides.pdf}
+\srcgo{A2}{A2}{Twelve-month grain exports / production: \shareTwelve{}\% in 2012, \shareTwentyTwo{}\% in 2022, median \refTwelve{}\% in normal harvests (from 2004; 2004--2007: international estimate). In 2022, the normal ratio would have meant \gapLow{} to \gapHigh{} million tonnes more: compatible with some delay; illustrative, not a bound.}
+\end{frame}
+
+\begin{frame}{Similar twelve-month export ratios in low-river and normal years}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Grain exports / that year's production (\%) & 3 months & 6 months & 12 months \\
+\midrule
+\inputrows ../paper/tab_lowriver.tex
+\bottomrule
+\end{tabular}
+\src{Harvests 2004--2025 with a low river between February and July, the first half of the marketing year, and no drought under any definition in A1. Production is the national estimate, except for two normal harvests (2004 and 2007, international). $^{a}$~Inside a mixed episode. Annual ratios can hide a delay of a few weeks, and say nothing about freight costs. With a downstream gauge, three harvests remain (2020, 2021, 2024), the first two inside the mixed episode of the 2022 drought: \lowRiverAltThree{}\% at three months against \normalAltThree{}\% in normal years, and \lowRiverAltTwelve{}\% against \normalAltTwelve{}\% at twelve (table in the note).}
+\end{frame}
+
+\begin{frame}[label=limits]{What this brief cannot say}
+\begin{itemize}
+\item \textbf{Two episodes.} Under the main definition both droughts came with a low river: no causal effect of either shock is claimed.
+\item \textbf{What is not observed.} Crushing, stocks, meal and oil exports, routes and freight rates.
+\item \textbf{The Asunción gauge since 2020.} The level reads lower relative to a downstream gauge every year since 2020, as it also did in 2009--2017; a datum change is possible and awaits confirmation. Most recent low-river episodes fall in the period since 2020.
+\end{itemize}
+\srcgo{A3}{A3}{Relative to that gauge, a step of \stepLow{}--\stepHigh{} m between the five-year periods around 2019--2021.}
+\end{frame}
+
+\begin{frame}{Takeaways}
+\begin{itemize}
+\item Under the main definition both droughts coincided with a low river (2012 does not under three alternatives); most low-river years had no drought.
+\item In the two drought years production itself fell by about half, and exports fell with it.
+\item In years with only a low river, twelve-month grain exports relative to production were about the same as in normal years (slightly lower over three months). Four of the five are from 2020 or later.
+\item Separating the two shocks needs monthly shipments by route and a confirmed gauge datum.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain,noframenumbering]{Thank you}
+\centering Juan Manuel Gonzalez Masulli\\ \pubemail
+\end{frame}
+
+\appendix
+\begin{frame}[label=A1]{A1. Episodes under alternative definitions}
+\centering\scriptsize
+\begin{tabular}{llrrr}
+\toprule
+Drought definition & Low-river definition & Drought only & Low river only & Mixed \\
+\midrule
+\inputrows ../paper/tab_definitions.tex
+\bottomrule
+\end{tabular}
+\back{main}
+\end{frame}
+
+\begin{frame}[label=A2]{A2. Soybean harvests around the two droughts}
+\centering\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Production (Mt)} & Grain exports & \multicolumn{3}{c}{Exports / production (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-7}
+Harvest & National & Intl. & 12 months (Mt) & 3 months & 12 months & 12 m., intl. \\
+\midrule
+\inputrows ../paper/tab_soy.tex
+\bottomrule
+\end{tabular}
+\src{Marketing year from February of the harvest year. Intl.: international production estimate; the last column divides exports by it. Normal harvests: the \nNormal{} years from 2004 to 2025 with no drought under any definition and no low river from February to July (2004 and 2007 use the international production estimate).}
+\back{soy}
+\end{frame}
+
+\begin{frame}[label=A3]{A3. Asunción reads low in 2009--2017 and, by more, since 2020}
+\centering\fig{fig_gauge_slides.pdf}
+\src{Annual residual of Asunción minus Pilar net of the Pilar level. Negative every year since 2020 but also in 2009--2017: a datum change, the river bed or a new regime cannot be told apart. 2026 (hatched): to September.}
+\back{limits}
+\end{frame}
+\end{document}

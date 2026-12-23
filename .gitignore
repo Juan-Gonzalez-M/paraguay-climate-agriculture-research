@@ -6,3 +6,5 @@ __pycache__/
 projects/*/results/_runs/
 .audit/
 .venv/
+projects/43-drought-low-river/datos/
+projects/43-drought-low-river/salidas/

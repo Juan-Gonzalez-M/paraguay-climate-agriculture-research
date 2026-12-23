@@ -1,5 +1,36 @@
 # Changelog
 
+## v1.1.0 (2026-12-23)
+
+- Project 43 added (Research Brief, preliminary, descriptive): drought and low
+  river against soybean harvests, 1981–2026. Derived outputs only; daily and
+  monthly river levels are not redistributed, because their terms could not be
+  verified, so the published timeline figure is kept and not redrawn from a
+  clone.
+- Projects 10 and 42: shorter Research Briefs and slides replace the previous
+  ones under the same names (`note`, `slides`). No estimate changed.
+- Project 10: the Brief, the slides and the README now also say that the pooled
+  December–February interval includes zero without the 2023/24 season. The
+  estimate was already in `results/sensibilidad/eliminacion_campania.csv`.
+- Project 42: the 2024/25 publisher mark "(1)" is no longer called
+  unexplained. Another edition of the series, already in project 10's data,
+  says that those figures are based on the 2025 National Agricultural Survey
+  (Eastern Region) and a projection (Western Region). The texts now say that
+  59% of the combined contract's lead over rainfall comes from two seasons
+  with an almost common factor and the rest from that single season.
+- Project 42: `validation/` added: the dated specification, deviations, code
+  and results of a check of the departmental series, still in progress. Its
+  specification has no external timestamp.
+- Wording only: some sentences of the three Briefs, the slides of projects 10
+  and 42 and the README files are more precise or claim less. No number
+  changed.
+- `README.md` presents the three projects side by side, each with its
+  question, its readers and its result.
+- Layout only, no result changed: `projects/*/code/` renamed to `src/`,
+  `checks/` to `tests/`, README files with standard section headings, and a
+  root `run_all.sh` that delegates to a project. Earlier entries below keep
+  the old paths.
+
 ## v1.0.3 (2026-12-04)
 
 - Project 10: the abstract and the opening section no longer describe the
@@ -85,7 +116,7 @@ other macro and every existing file in `results/` is unchanged.
 
 First public release. Preliminary research in progress.
 
-### Project 10: MAG sensitivities completed (session 10, 2026-11-29)
+### Project 10: MAG sensitivities completed (2026-11-29)
 
 - `code/sensibilidad_asignacion_mag.R` also writes
   `results/sensibilidad/asignacion_mag_origen.csv` (screen that drops the
@@ -176,7 +207,7 @@ First public release. Preliminary research in progress.
   yield comes from a marked transition. Reported at the top of both READMEs
   and in `DATA_SOURCES.md`. `check_parity.py` compares the two files as a
   second supplementary group. The v3 and v4 outputs are unchanged.
-- After a re-audit of the MAG common-factor analysis (2026-11-29):
+- After a second review of the MAG common-factor analysis (2026-11-29):
   `mag_asignacion.csv` gains columns at the end (earlier columns and rows
   unchanged): the IDs and the relative range of the departments within 1% of
   the median, a descriptive nearly-allocated mark, and yield-only, area-only,

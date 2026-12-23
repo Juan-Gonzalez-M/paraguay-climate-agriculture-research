@@ -1,4 +1,4 @@
-# code/prepare_inputs.R must never change data/derived/ unless every source
+# src/prepare_inputs.R must never change data/derived/ unless every source
 # file is present, every hash checks and every staged file verifies. Runs the
 # script on a temporary copy of the repository; the source files are SYNTHETIC
 # (one row taken from the distributed derived file), no real source is used.
@@ -7,10 +7,10 @@ repo_root <- normalizePath(file.path(testthat::test_path(), "..", ".."))
 
 copy_repo <- function() {
   dst <- tempfile("paii-prepare-")
-  dir.create(file.path(dst, "code", "R"), recursive = TRUE)
+  dir.create(file.path(dst, "src", "R"), recursive = TRUE)
   dir.create(file.path(dst, "data", "derived"), recursive = TRUE)
-  file.copy(file.path(repo_root, "code", "prepare_inputs.R"), file.path(dst, "code"))
-  file.copy(list.files(file.path(repo_root, "code", "R"), full.names = TRUE), file.path(dst, "code", "R"))
+  file.copy(file.path(repo_root, "src", "prepare_inputs.R"), file.path(dst, "src"))
+  file.copy(list.files(file.path(repo_root, "src", "R"), full.names = TRUE), file.path(dst, "src", "R"))
   file.copy(file.path(repo_root, "data", "MANIFEST.csv"), file.path(dst, "data"))
   file.copy(list.files(file.path(repo_root, "data", "derived"), full.names = TRUE), file.path(dst, "data", "derived"))
   dst
@@ -18,7 +18,7 @@ copy_repo <- function() {
 
 run_prepare <- function(repo, source_dir, extra = character()) {
   out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
-                                  c("--vanilla", "code/prepare_inputs.R", paste0("--source-dir=", source_dir), extra),
+                                  c("--vanilla", "src/prepare_inputs.R", paste0("--source-dir=", source_dir), extra),
                                   stdout = TRUE, stderr = TRUE, env = character()))
   # system2 with stdout = TRUE returns the exit status as an attribute.
   status <- attr(out, "status")

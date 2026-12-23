@@ -1,0 +1,7 @@
+amc_id,muni_code,muni_name,role,micro_id_ibge,assigned_micro_id,source
+AMC-MS-1,5003900,Figueirão,created 2003 (Lei 2.680/2003),50003,50005,pt.wikipedia (IBGE cidades 403; DTB not consulted)
+AMC-MS-1,5006275,Paraíso das Águas,created 2003 (Lei 2.679/2003; first PAM value 2013),50005,50005,pt.wikipedia
+AMC-MS-1,5002605,Camapuã,parent of 5003900,50003,50005,pt.wikipedia
+AMC-MS-1,5003256,Costa Rica,parent of 5003900 and 5006275,50005,50005,pt.wikipedia
+AMC-MS-1,5000203,Água Clara,parent of 5006275,50007,50005,pt.wikipedia
+AMC-MS-1,5002951,Chapadão do Sul,parent of 5006275,50005,50005,pt.wikipedia

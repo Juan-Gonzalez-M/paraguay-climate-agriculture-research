@@ -1,4 +1,4 @@
-# Post-hoc diagnostics (code/R/diagnostics.R) on synthetic data.
+# Post-hoc diagnostics (src/R/diagnostics.R) on synthetic data.
 
 test_that("a transition where every department moves by the same factor is flagged", {
   inp <- synthetic_inputs()

@@ -5,4 +5,4 @@
 projects/*/data/derived/*.csv -text
 projects/*/data/MANIFEST.csv -text
 projects/*/results/**/*.csv -text
-projects/*/code/*.R -text
+projects/*/src/*.R -text

@@ -164,8 +164,8 @@ compare_by_value <- function(new, old_path, tol = 1e-8) {
 
 main <- function(args) {
   root <- normalizePath(".", mustWork = TRUE)
-  if (!file.exists(file.path(root, "code", "R", "io.R"))) stop("Run from the project root.")
-  source(file.path(root, "code", "R", "io.R"))
+  if (!file.exists(file.path(root, "src", "R", "io.R"))) stop("Run from the project root.")
+  source(file.path(root, "src", "R", "io.R"))
   if (!requireNamespace("readxl", quietly = TRUE)) stop("Install the optional package readxl to parse the MAG workbook.")
   given <- sub("^--file=", "", grep("^--file=", args, value = TRUE))
   path <- if (length(given)) given[[1]] else file.path(root, "data", "download", "raw", MAG_FILE)

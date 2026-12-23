@@ -18,7 +18,7 @@ are in `docs/column_dictionary.md`.
 
 Each derived file is a line-level selection from a larger long-format file
 (`source_file`, `source_rows` and `source_sha256` in the manifest), built by
-`code/prepare_inputs.R`:
+`src/prepare_inputs.R`:
 
 - mag: departmental rows of soybean yield and area whose provenance is the
   selected workbook `1 - SERIEHISTORICA_16_principales.xlsx`, sheet SOJA;

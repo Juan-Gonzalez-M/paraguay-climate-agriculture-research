@@ -157,7 +157,7 @@ run_verifier_on <- function(inp) {
                    file.path(tmp, "results", "tables", "input_manifest.csv"), row.names = FALSE)
   utils::write.csv(validate_calendar(inp$calendar), file.path(tmp, "results", "tables", "calendar_validation.csv"),
                    row.names = FALSE)
-  out <- suppressWarnings(system2(py, c("-I", shQuote(file.path(root, "code", "verify_independent.py")),
+  out <- suppressWarnings(system2(py, c("-I", shQuote(file.path(root, "src", "verify_independent.py")),
                                         "--root", shQuote(tmp)), stdout = TRUE, stderr = TRUE))
   list(status = attr(out, "status"), output = paste(out, collapse = "\n"))
 }

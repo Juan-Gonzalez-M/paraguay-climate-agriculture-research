@@ -1,0 +1,10 @@
+bloque,tipo,ini,fin,duracion_dias,campanias_secas,spei_min,nivel_min,dias_bajo,deficit_md,n_piezas,toca_2019_2022,enso,def_sequia,def_bajante,estable
+1,solo_bajante,2001-06-03,2001-11-11,162,"",,0.85,118,24.669,1,FALSE,neutro,principal,principal,FALSE
+2,solo_bajante,2005-04-21,2005-10-19,182,"",,0.75,140,45.1130000000001,1,FALSE,neutro,principal,principal,FALSE
+3,solo_bajante,2008-12-11,2009-07-08,210,"",,0.47,151,72.9205,1,FALSE,neutro,principal,principal,TRUE
+4,mixto,2011-12-20,2013-04-04,472,2012,-1.9327546870002,0.38,200,50.906,3,FALSE,neutro,principal,principal,
+7,solo_bajante,2020-03-06,2021-01-10,311,"",,-0.54,296,329.1865,1,TRUE,neutro,principal,principal,FALSE
+8,mixto,2021-03-29,2022-10-10,561,2022,-2.51743810494278,-0.75,561,645.357,2,TRUE,nina,principal,principal,
+10,solo_bajante,2023-07-02,2023-08-07,37,"",,2.22,37,9.55900000000001,1,FALSE,nino,principal,principal,FALSE
+11,solo_bajante,2023-10-21,2025-04-26,554,"",,-1.61,490,784.601,1,FALSE,nino,principal,principal,TRUE
+12,solo_bajante,2025-07-16,2026-09-23,435,"",,-0.21,306,167.6895,1,FALSE,neutro,principal,principal,TRUE

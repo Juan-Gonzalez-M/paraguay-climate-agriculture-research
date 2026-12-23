@@ -39,8 +39,8 @@ arg_int <- function(name, default) {
   if (length(hit)) as.integer(sub(paste0("^--", name, "="), "", hit[[1]])) else default
 }
 root <- normalizePath(".", mustWork = TRUE)
-if (!file.exists(file.path(root, "code", "R", "io.R"))) stop("Run from the project root.")
-source(file.path(root, "code", "R", "io.R"))
+if (!file.exists(file.path(root, "src", "R", "io.R"))) stop("Run from the project root.")
+source(file.path(root, "src", "R", "io.R"))
 for (p in c("terra", "exactextractr", "sf")) if (!requireNamespace(p, quietly = TRUE)) stop("Install the optional package ", p, ".")
 
 raw <- file.path(root, "data", "download", "raw")

@@ -1,0 +1,13 @@
+def_sequia,def_bajante,central,nivel_conteo_sin_2019_2022,nivel_completo_sin_2019_2022,nivel_conteo_con_2019_2022,estable_central
+principal,principal,TRUE,3,3,3,TRUE
+principal,a60,TRUE,3,,3,TRUE
+principal,p05,TRUE,3,,3,TRUE
+principal,p15,TRUE,3,,3,TRUE
+principal,pilar,TRUE,3,,3,TRUE
+principal,anual,FALSE,3,,3,TRUE
+principal,ene_ago,FALSE,3,,3,TRUE
+principal,recortada,FALSE,3,,3,TRUE
+u100,principal,FALSE,3,,3,TRUE
+u125,principal,TRUE,3,,3,TRUE
+u175,principal,TRUE,3,,3,TRUE
+ene_feb,principal,TRUE,3,,3,TRUE

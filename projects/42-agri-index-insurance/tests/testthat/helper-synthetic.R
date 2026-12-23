@@ -2,9 +2,9 @@
 # No real data is used in the tests.
 local({
   root <- normalizePath(file.path(testthat::test_path(), "..", ".."))
-  source(file.path(root, "code", "R", "io.R"), local = globalenv())
-  source(file.path(root, "code", "R", "index_insurance.R"), local = globalenv())
-  source(file.path(root, "code", "R", "diagnostics.R"), local = globalenv())
+  source(file.path(root, "src", "R", "io.R"), local = globalenv())
+  source(file.path(root, "src", "R", "index_insurance.R"), local = globalenv())
+  source(file.path(root, "src", "R", "diagnostics.R"), local = globalenv())
 })
 
 synthetic_long <- function(dates, geo, variable, value, archivo = "synthetic") {

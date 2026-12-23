@@ -115,6 +115,17 @@ excl = x[(x.ic95_inf.astype(float) > 0) | (x.ic95_sup.astype(float) < 0)]
 if list(excl.campanias_excluidas) != ["2024/25"]:
     raise SystemExit(f"FE single-season deletions excluding zero changed: {list(excl.campanias_excluidas)}")
 mac("FEdelExcl", excl.campanias_excluidas.iloc[0])
+# Text: without season effects, 2023/24 is the only single-season deletion whose interval includes zero.
+x = el[(el.modelo == "v1_dic_feb") & (el.efectos_campania == "no") & (el.termino == "Dv1")
+       & (~el.campanias_excluidas.str.contains(r"\+"))]
+incl = x[(x.ic95_inf.astype(float) <= 0) & (x.ic95_sup.astype(float) >= 0)]
+if list(incl.campanias_excluidas) != ["2023/24"]:
+    raise SystemExit(f"pooled single-season deletions including zero changed: {list(incl.campanias_excluidas)}")
+if sorted(x.campanias_excluidas) != sorted(season(c) for c in pan.c.astype(int).unique()):
+    raise SystemExit("pooled single-season deletions are not one per season of the panel")
+mac("NSeasonDel", len(x))
+mac("PooledDelIncl", incl.campanias_excluidas.iloc[0])
+coef("BDnoTwentyThree", incl.iloc[0])
 
 # ---------------------------------------------------------------- v1 record checks R1, R4
 rb = read("sensibilidad/robustez_v1.csv")
@@ -227,7 +238,7 @@ mac("DiffTrans", int(one(di, modelo="v1_dic_feb", termino="d_Dv1").transiciones)
 if any(float(one(di, modelo=m_, termino=t_).ic95_inf) > 0 or float(one(di, modelo=m_, termino=t_).ic95_sup) < 0
        for m_, t_ in (("v1_dic_feb", "d_Dv1"), ("v3_nov_ene", "d_D"))):  # text: differences show no detectable link
     raise SystemExit("a differences slope now excludes zero")
-# Session 10: differences without the marked pairs, and without them plus the two nearly allocated transitions.
+# Differences without the marked pairs, and without them plus the two nearly allocated transitions.
 # Text: without the marked pairs both intervals include zero; adding the nearly allocated transitions, the
 # December-February interval excludes zero with 1.96 but not with t(G-1), and the November-January one includes it.
 dx = read("sensibilidad/mag_diferencias_exclusion.csv")
@@ -249,13 +260,13 @@ if any(ex(q, "ic95_inf", "ic95_sup") for q in r_e) or not ex(r_c, "ic95_inf", "i
 casi = list(y[y.casi_asignada == "TRUE"].campania_hasta)
 if casi != ["2011/12", "2012/13"]:
     raise SystemExit(f"nearly allocated yield transitions changed: {casi}")
-# Session 10: origin-season filter (drops c-1 of each marked transition). Text: it removes 2021/22 entirely.
+# Origin-season filter (drops c-1 of each marked transition). Text: it removes 2021/22 entirely.
 og = read("sensibilidad/asignacion_mag_origen.csv")
 ro = mag("Origin", og, "v1_dic_feb", "origen_0.01", "Dv1")
 mag("OriginNJ", og, "v3_nov_ene", "origen_0.01", "D")
 if "2021" not in str(ro.campanias_con_exclusiones).split(";"):
     raise SystemExit("origin filter no longer drops 2021/22")
-# Session 11 (re-audit): "removes 2021/22 entirely" checked on the panel itself. Rebuild the origin keys
+# Check: "removes 2021/22 entirely" checked on the panel itself. Rebuild the origin keys
 # (department, c_desde) of every marked yield transition, as claves_origen() in sensibilidad_asignacion_mag.R,
 # and require zero 2021/22 rows left, with the kept and dropped counts equal to those of the estimate.
 k_o = {(d_, int(r_.c_desde)) for r_ in my.itertuples() for d_ in str(r_.deptos).split(";")}

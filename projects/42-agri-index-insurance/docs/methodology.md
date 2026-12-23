@@ -151,7 +151,7 @@ late December, so the first weeks of December precede the start of harvest:
 the window overlaps the harvest months but is not contained in the harvest
 window. Since v1.1.0 the status in `calendar_validation.csv` says so,
 `month_overlap_with_harvest_dec_mar_not_contained` (it was
-`contained_in_published_harvest_dec_mar` in v1.0.0; `code/check_parity.R`
+`contained_in_published_harvest_dec_mar` in v1.0.0; `src/check_parity.R`
 maps it to the label of the original run). The December–February window was
 not chosen on phenological grounds (for instance, the flowering and
 grain-filling stages most sensitive to water stress); the calendar only
@@ -214,10 +214,10 @@ plots the mean uncovered loss in bad campaigns for no cover (equal to the mean
 loss) and for each of the three contracts.
 
 **Determinism and checks.** The analysis uses base R only, has no random
-component and runs in one thread. `code/verify_independent.py` (Python
+component and runs in one thread. `src/verify_independent.py` (Python
 standard library only) re-derives from `data/derived/` the input hashes,
 support, standardization, quantiles, trends, scales, bad campaigns and every
-payout and loss of `evaluation_panel.csv`. `code/check_parity.R` compares the
+payout and loss of `evaluation_panel.csv`. `src/check_parity.R` compares the
 tables with a reference run of the original implementation; its result is in
 `results/PARITY_REPORT.md`.
 

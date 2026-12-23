@@ -1,5 +1,15 @@
 # Changelog
 
+## Theme repository v1.1.0 (2026-12-23)
+
+- The short Research Brief and slides replace the long ones (`paper/note`,
+  `slides/slides`).
+- Publisher mark "(1)" of 2024/25: another edition of the series explains it
+  (figures based on the 2025 National Agricultural Survey for the Eastern
+  Region). The texts now say that 59% of Combined's lead over Rain comes from
+  two seasons with an almost common factor and 41% from that single season.
+  Entries below keep the earlier wording. No table in `results/` changes.
+
 ## Changes after v1.0.0 of the theme repository (2026-12-04)
 
 Minimal corrections after an external review. No existing number, table or
@@ -89,12 +99,12 @@ title) was added.
   the pooled trigger reading and the later diagnostics; the chronology moves
   to a new Appendix B, with the same content.
 
-### Wording of the MAG signals (session 10 review)
+### Wording of the MAG signals (review)
 
 - 2011/12 is described as a nearly proportional cut at the centre of the
   training seasons that shifts the level of the linear trends; the steepening
   is attributed to 2008/09. Both statements refer to excluding each season
-  separately from the full training sample (session 11 re-audit); the stored
+  separately from the full training sample (second review); the stored
   benchmark excludes both jointly.
 - Publisher marks (census, "(1)"), common-factor transitions detected by this
   study and empty cells (2019/20, PY-03, outside the sample) are distinguished.

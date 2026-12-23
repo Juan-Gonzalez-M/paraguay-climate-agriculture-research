@@ -387,7 +387,7 @@ eB <- sB; while (any(yl$to_season_start == eB + 1L & yl$common_factor)) eB <- eB
 claim(eB > sB && !(season_label(eB) %in% bad_labels), "chain B continues past the bad season into a season that is not bad")
 def("ChainEndB", season_label(eB)); def("ChainYieldRangeB", sprintf("%.3f", chain_range("soja_rendimiento", aB, eB)))
 claim(chain_range("soja_rendimiento", aB, eB) < 100 * tol, "the cumulative yield ratio along chain B stays within the tolerance")
-# Session 10: the common multiplier of chain B (median cumulative yield ratio across the included departments),
+# The common multiplier of chain B (median cumulative yield ratio across the included departments),
 # reported in DATA_SOURCES.md.
 chain_ratio <- function(var, from, to) {
   x <- mag[mag$variable == var & mag$id_geo %in% incl & is.finite(mag$valor) & mag$valor > 0, ]
@@ -397,7 +397,7 @@ chain_ratio <- function(var, from, to) {
 def("ChainYieldRatioB", sprintf("%.3f", chain_ratio("soja_rendimiento", aB, eB)))
 # Among bad seasons where the contracts differ, those without an incoming
 # transition flagged at the 1 per cent tolerance (their own anchor) are exactly
-# the "(1)" seasons. Session 11: the factors are almost, not exactly, common,
+# the "(1)" seasons. Also, the factors are almost, not exactly, common,
 # so this does not assert that the other seasons lack departmental variation.
 contrib_s <- sea$season_label[abs(sea$advantage_contribution_pp) > 1e-12]
 claim(setequal(intersect(contrib_s, season_label(ev_own)), flag1_s), "the only contributing bad season without an incoming transition flagged at 1 per cent carries the (1) mark")

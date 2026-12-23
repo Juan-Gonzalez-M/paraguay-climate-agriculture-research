@@ -1,7 +1,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=-1
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,9pt]{beamer}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -15,23 +15,29 @@
   pdfproducer={pdfTeX}
 }
 
+% At 9pt, \scriptsize is 6 pt: footer and buttons go up to 7 pt (shared style untouched).
+\setbeamerfont{footline}{size=\footnotesize}
+\setbeamerfont{button}{size=\footnotesize}
+
 \input{../paper/numbers.tex}
-% One label per contract, as in the Research Brief, tables and figure.
+% One label per contract in the text, tables, figure and slides.
 \newcommand{\Rain}{Rain}
 \newcommand{\NDVIc}{NDVI}
 \newcommand{\Comb}{Combined}
-\newcommand{\slnote}[1]{\par\vfill{\raggedright\footnotesize\color{pubmuted}#1\par}}
-% Note line with a discreet button, bottom right, to an appendix section: \slgo{target}{A1}{text}.
-\newcommand{\slgo}[3]{\par\vfill{\raggedright\footnotesize\color{pubmuted}#3\hfill\smash{\hyperlink{#1}{\beamergotobutton{#2}}}\par}}
-% Return button on the first slide of each appendix section.
-\newcommand{\back}[1]{\par\vfill{\scriptsize\hfill\hyperlink{#1}{\beamerreturnbutton{Back}}\par}}
+\newcommand{\src}[1]{\vfill{\footnotesize\color{pubmuted}\raggedright#1\par}}
+% Source line with a discreet button, bottom right, to an appendix section: \srcgo{target}{A1}{text}.
+\newcommand{\srcgo}[3]{\vfill{\footnotesize\color{pubmuted}\parbox[b]{0.9\linewidth}{\raggedright#3}\hfill\hyperlink{#1}{\beamergotobutton{#2}}\par}}
+% Return button on each appendix slide.
+\newcommand{\back}[1]{\vfill{\footnotesize\hfill\hyperlink{#1}{\beamerreturnbutton{Back}}\par}}
+% One statement of a body slide: a short paragraph, spaced from the next.
+\newcommand{\say}[1]{{\raggedright#1\par}\medskip}
 
 \title{Rain, Vegetation, or Both?}
-\subtitle{What a backtest of parametric index contracts can distinguish for Paraguayan soybean}
+\subtitle{What a Backtest of Parametric Index Contracts Can Distinguish for Paraguayan Soybean}
 \author{Juan Manuel Gonzalez Masulli}
 \renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
 \institute{Asunción, Paraguay}
-\date{Preliminary Research Brief, November 2026}
+\date{Preliminary Research Brief, December 2026}
 \renewcommand{\pubshorttitle}{Index contracts for soybean losses in Paraguay}
 
 \begin{document}
@@ -39,154 +45,78 @@
 \begin{frame}[plain,noframenumbering]
 \titlepage
 \vfill
-{\scriptsize\color{pubmuted} Hypothetical contracts; preliminary research, not a product recommendation. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.\par}
+{\footnotesize\color{pubmuted} Preliminary research on hypothetical contracts; not a product recommendation. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.\par}
 \end{frame}
 
-\begin{frame}[t]{The published data cannot tell whether rainfall, greenness or both make the better trigger}
-\begin{itemize}
-\item A parametric insurance contract pays when an index crosses a threshold, not when a loss is assessed
-\item Cheap to settle, but it can pay without loss and miss real losses
-\end{itemize}
-\slnote{The question: for Paraguayan soybean, should that index be rainfall, satellite-measured vegetation (NDVI) or both, if the aim is to leave the smallest losses uncovered in bad seasons? All three get the same budget.}
+\begin{frame}{The published data cannot tell whether rainfall, greenness or both make the better trigger}
+\say{\textbf{Question.} A parametric insurance contract pays when an index crosses a threshold, not when a loss is assessed. For Paraguayan soybean, should that index be rainfall, satellite-measured vegetation (NDVI) or both, if the aim is to leave the smallest losses uncovered in bad seasons?}
+\say{\textbf{Answer.} On paper the combined one, by \UncovGapBadRainComb{} points over rainfall. Of that lead, \AllocShare\% comes from two seasons whose departmental yields move by an almost common factor, and the rest from a single season.}
+\say{\textbf{Scope.} In this sample and with this loss measure, the contracts cannot be told apart with confidence.}
+\src{Hypothetical contracts with an equal training budget. The gap between payout and loss is basis risk. Points: per cent of the sum insured.}
 \end{frame}
 
-\begin{frame}[t]{The answer matters for product design, and it hinges on how much the official yield series can reveal}
-\begin{itemize}
-\item Protection is a question about payouts and losses in bad years; it also shapes whether contracts are worth buying
-\item The loss measure comes from the official departmental yields, so their independent information decides what any backtest can show
-\end{itemize}
+\begin{frame}[label=method]{The rules were set on \NTrainSeasons{} seasons and applied unchanged to the next \NEvalSeasons}
+\say{\textbf{Contracts.} \Rain{} (December--February) and \NDVIc{} (greenness, November--January) pay \GrossSingle{} when their index is in the lowest third of training values. \Comb{} pays \GrossComb{} for each.}
+\say{\textbf{Loss.} The shortfall of the yield from the department's own trend: hypothetical, not measured. A season is bad if its area-weighted mean loss is at least \BadThreshold\%.}
+\srcgo{appA1}{A1}{Payouts and losses in per cent of the sum insured. \NDeptIncluded{} departments; training \TrainStart--\TrainEnd, evaluation \EvalStart--\EvalEnd. NDVI covers all land, not only soybean. The main rules are in a saved version of the design that precedes the first stored results; it has no external timestamp.}
 \end{frame}
 
-\begin{frame}[t,label=data]{Both indices are cheap and public, but greenness here covers all land, not just soybean}
-\begin{itemize}
-\item Losses: official departmental yields and harvested areas
-\item Rainfall: satellite-and-gauge estimate, December--February sum
-\item Greenness: satellite vegetation index, November--January, all land, no crop map
-\item \NDeptIncluded{} of \NDeptCandidates{} departments have complete past data; the others are left out, not filled in
-\end{itemize}
-\slgo{appA1}{A1}{Harvest runs from late December to mid-March, so the rainfall window overlaps it but was not chosen to match the crop cycle.}
-\end{frame}
-
-\begin{frame}[t,label=design]{Thresholds and payout scales were calibrated on past seasons and applied unchanged to later ones}
-\begin{itemize}
-\item Estimated on \TrainStart--\TrainEnd{} only; applied unchanged to \EvalStart--\EvalEnd
-\item Trigger: lowest third of past values, pooled across departments
-\item \Rain{} and \NDVIc{} pay \GrossSingle; \Comb{} pays \GrossComb{} per index that triggers
-\item All three scaled to the same past budget, \Budget{} on average
-\end{itemize}
-\slgo{appA2}{A2}{Payouts in per cent of a unit sum insured. Each index is first scaled by its own department's past; the cut is then set on all departments together. That pooling was an implementation choice whose timing is not externally dated.}
-\end{frame}
-
-\begin{frame}[t,label=loss]{Loss is the shortfall from each department's trend, and a bad season averages at least \BadThreshold\%}
-\begin{itemize}
-\item Loss: how far yield falls below the department's own past trend, in per cent; zero above it
-\item Bad season: area-weighted loss across departments of at least \BadThreshold\%
-\item Main measure: average loss left unpaid after the payout in bad seasons
-\end{itemize}
-\slgo{appA2}{A2}{This loss is a gap from a trend, not an observed farm loss.}
-\end{frame}
-
-\begin{frame}[t]{\NBadSeasons{} of the \NEvalSeasons{} test seasons are bad, and in the worst one every contract paid its maximum}
-\centering\footnotesize
-\input{../paper/tables/seasons.tex}
-\slnote{Per cent of a unit sum insured, area-weighted. In \WorstSeason{} all contracts paid \MaxPayComb{} in all \NDeptWorst{} departments, so that season cannot separate them.}
-\end{frame}
-
-\begin{frame}[t,label=main]{On paper, \Comb{} leaves the least unpaid, just ahead of \Rain}
-\begin{columns}[c]
-\begin{column}{0.6\textwidth}\centering
+\begin{frame}[label=rank]{On paper, \Comb{} leaves the least uncovered, just ahead of \Rain}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.58\textwidth}\centering
 \includegraphics[width=\linewidth]{\FigDir tail_protection_bad_seasons_slides.pdf}
 \end{column}
-\begin{column}{0.38\textwidth}
-\begin{itemize}
-\item No cover: \UncovBadNone
-\item \Comb: \UncovBadComb, about half that
-\item \Rain{} close behind: \UncovBadRain
-\item All of the lead over \Rain{} comes from seasons with repeated or marked yields
-\end{itemize}
+\begin{column}{0.36\textwidth}
+\say{Part of the advantage is \textbf{mechanical}: averaging two payouts never leaves more uncovered than the average of the two contracts.}
+\say{For losses of at least \TailThreshold\%, \NDVIc{} leaves the smallest share uncovered, an order that turns on a single loss.}
 \end{column}
 \end{columns}
-\slgo{appA3}{A3}{\% of sum insured; mean over \NObsBad{} bad department-seasons; loss against the linear trend.}
+\srcgo{appA2}{A2}{Mean uncovered loss, \% of the sum insured; \NBadSeasons{} bad seasons, \NObsBad{} department-seasons. \Rain{} and \NDVIc{} swap places over all seasons and with area weights. Severe losses: \hyperlink{appA3}{\underline{A3}}.}
 \end{frame}
 
-\begin{frame}[t,label=avg]{Part of that edge is guaranteed by averaging two payouts, so only the small lead over \Rain{} is evidence}
-\begin{itemize}
-\item \Comb{} pays exactly the average of the \Rain{} and \NDVIc{} payouts
-\item Averaging can never leave more unpaid than the average of the two contracts, so part of the edge holds by construction
-\item The evidence is the \UncovGapBadRainComb-point lead over \Rain
-\end{itemize}
-\slgo{appA3}{A3}{That small lead says little about whether two indices know more than one.}
+\begin{frame}[label=common]{In two of the bad seasons, departmental yields nearly repeat the pattern of an earlier season}
+\centering
+\begin{tabular}{lrc}
+\toprule
+Change into a bad season & Departments & Yield change, min.\ to max.\ (\%) \\
+\midrule
+\AllocFromA{} to \AllocSeasonA & \AllocNDeptA & \AllocChgMinA{} to \AllocChgMaxA \\
+\AllocFromB{} to \AllocSeasonB & \AllocNDeptB & \AllocChgMinB{} to \AllocChgMaxB \\
+\bottomrule
+\end{tabular}\par\bigskip
+\say{This is consistent with \textbf{allocating or projecting a total}; the files do not say how the figures were made.}
+\say{In \NEvalNoOwn{} of \NEvalSeasons{} evaluation seasons, the map of yields is almost that of an earlier season. This can bias the measured loss, not only add noise.}
+\srcgo{appA5}{A5}{Departments with data in both seasons. Diagnostic added after the results. In \NCommonYield{} of \NTransitionsYield{} season-to-season changes, yields move by almost one factor: relative range of department ratios below \CommonFactorTolPct\%.}
 \end{frame}
 
-\begin{frame}[t,label=tail]{For the most severe losses no contract is clearly better, and the order is fragile}
-\begin{itemize}
-\item Losses of at least \TailThreshold\%: \NDVIc{} leaves \TailShareBadNDVI\% unpaid, \Comb{} \TailShareBadComb\%, \Rain{} \TailShareBadRain\%
-\item \Comb{} misses fewer severe losses entirely, but often pays only \GrossComb{} when one index triggers
-\end{itemize}
-\slgo{appA3}{A3}{Bad seasons. Counting one case just below the cut, \Comb{} would leave the smallest share.}
+\begin{frame}[label=origin]{Most of the lead over \Rain{} comes from two seasons with a common factor, the rest from a single one}
+\centering
+\begin{tabular}{lrlr}
+\toprule
+Bad season & Loss (\%) & Yield figures & Share of the lead (\%) \\
+\midrule
+\AllocSeasonA & 18.03 & Almost common factor & \AllocShareSeasonA \\
+\WorstSeason & 52.62 & Census & 0 \\
+\AllocSeasonB & 11.91 & Almost common factor & \AllocShareSeasonB \\
+\FlagOneSeasonList & 16.31 & Based on a survey & \FlagOneShare \\
+\bottomrule
+\end{tabular}\par\bigskip
+\say{In \WorstSeason, the worst season, every contract paid its maximum in all \NDeptWorst{} departments, so it does not separate them.}
+\say{The publisher bases \FlagOneSeasonList{} on the 2025 National Agricultural Survey for the Eastern Region, where all \NDeptIncluded{} departments lie. It is one season.}
+\srcgo{appA4}{A4}{Loss: area-weighted. \Comb{} beats \Rain{} in all \NContribSeasons{} seasons that separate them; as an illustration only, a sign test gives $p=\SignTestP$, the smallest attainable with so few. Departments share weather: more of them do not replace more years.}
 \end{frame}
 
-\begin{frame}[t]{Basis risk also runs the other way: in bad seasons, \Rain{} paid the most where there was no loss}
-\begin{itemize}
-\item In bad seasons, \NZeroLossBad{} department-seasons had no loss
-\item \Rain{} paid \NPaidZeroLossBadRain{} of them and \Comb{} \NPaidZeroLossBadComb, but \Rain's total was larger; \NDVIc{} paid only \NPaidZeroLossBadNDVI
-\end{itemize}
-\slgo{appA3}{A3}{These are department averages, not error rates of a real policy. With the same past budget, realized payouts differ in the test seasons: \Rain{} \PayAllRain, \NDVIc{} \PayAllNDVI, \Comb{} \PayAllComb{} on average.}
+\begin{frame}[label=bench]{With other ways to measure loss, the lead shrinks or disappears}
+\centering
+\input{../paper/tables/slides_benchmarks.tex}\par\bigskip
+\say{Against a training mean only \BadListBenchMean{} is bad, so the three contracts \textbf{tie}. With the median or the trend without drought years, the lead over \Rain{} is \GapBenchMedianRainComb{} and \GapBenchTrendExDroughtRainComb{} points, and rests on a single season. With the original bad seasons held fixed and the training mean, \NDVIc{} is narrowly ahead.}
+\src{Mean uncovered loss in bad seasons, \% of the sum insured. Post hoc: same triggers, payouts and \BadThreshold\% rule. Every benchmark uses the same published series. Drought years: \DroughtSeasonsExcluded.}
 \end{frame}
 
-\begin{frame}[t]{Dropping \WorstSeason{} cannot change the order, because all contracts paid the same there}
-\centering\small
-\input{../paper/tables/slides_sensitivity.tex}
-\slnote{Bad seasons excluding \WorstSeason: \NObsBadExcl{} department-seasons in \NSeasonsBadExcl{} seasons. This check is in the earliest saved version of the design kept by the author; it describes the remaining seasons, it does not test robustness.}
-\end{frame}
-
-\begin{frame}[t]{With other ways to measure loss, the edge shrinks or disappears}
-\centering\small
-\input{../paper/tables/slides_benchmarks.tex}
-\slnote{Average unpaid loss in bad seasons; payouts unchanged, only the loss reference changes. These checks were added afterwards. Against the training mean only \BadListBenchMean{} is bad and the three contracts tie; holding the original bad seasons fixed, \NDVIc{} leaves the least.}
-\end{frame}
-
-\begin{frame}[t,label=marks]{All of the edge comes from seasons whose yields move in lockstep or carry an unexplained mark}
-\begin{itemize}
-\item \AllocSeasonA{} and \AllocSeasonB{} yields are earlier seasons' yields times almost one factor; they give \AllocShare\% of the lead over \Rain
-\item \FlagOneSeasonList, marked ``(1)'' without explanation, gives the rest
-\item So in \AllocSeasonB{} the contracts are scored against last season's yield map
-\end{itemize}
-\slgo{appA4}{A4}{The loss map, recomputed against trends, carries over only in part. Only \EvalUnmarkedList{} carry neither a publisher mark nor a common factor we detect, and neither is bad.}
-\end{frame}
-
-\begin{frame}[t]{With only \NEvalSeasons{} test seasons and a constructed yield series, these contracts cannot be told apart}
-\begin{itemize}
-\item \NEvalSeasons{} test seasons, \NBadSeasons{} bad; in one all contracts pay the same
-\item In \NEvalNoOwn{} of the \NEvalSeasons{} departmental yields almost repeat an earlier season's map
-\item Departments are not independent: more departments do not replace more years
-\end{itemize}
-\slnote{The results also rest on past archive data, a greenness index without a crop map, and a loss that is a gap from trend, not a measured loss; whether the indices would be ready in time to pay was not tested. There are no premiums, costs or real policy, and nothing is said about welfare or take-up.}
-\end{frame}
-
-\begin{frame}[t]{Key messages: the published data cannot choose between rainfall, greenness or both}
-\begin{itemize}
-\item With this loss measure, the published data cannot tell the contracts apart
-\item \Comb{} leads on paper, partly by construction; all of its lead over \Rain{} comes from repeated or marked seasons
-\item For the most severe losses no contract is clearly better
-\end{itemize}
-\slnote{In most test seasons yields by department almost repeat an earlier season's map. With other loss references the contracts tie, keep the order with smaller leads or, with the bad seasons held fixed, put \NDVIc{} narrowly first.}
-\end{frame}
-
-\begin{frame}[t]{A real test needs measured losses, more seasons and data available at settlement}
-\begin{itemize}
-\item Measured losses, or the publisher's method for the years between censuses
-\item More seasons as they accrue
-\item Greenness masked to cropland, and the data actually available when a contract settles
-\end{itemize}
-\slnote{Data, sources and their terms are in the repository: \url{https://github.com/Juan-Gonzalez-M/paraguay-climate-agriculture-research}}
-\end{frame}
-
-\begin{frame}[plain,noframenumbering]
-\titlepage
-\vfill
-{\usebeamerfont{title}\color{pubaccent}Thank you\par}
-\vfill
+\begin{frame}{In this sample and with this loss measure, the data do not support a choice among these contracts}
+\say{\textbf{Not supported:} choosing rainfall, greenness or both. Nothing here speaks to premiums, viability, demand or farmer welfare.}
+\say{\textbf{A credible test needs} measured losses, or the publisher's method between censuses; more seasons; greenness masked to cropland; and data as available at settlement.}
+\src{Basis risk at the farm is likely larger than in department averages. Code and data that can be redistributed: \url{https://github.com/Juan-Gonzalez-M/paraguay-climate-agriculture-research}.}
 \end{frame}
 
 \appendix
@@ -198,44 +128,77 @@
 \vfill
 \end{frame}
 
-\begin{frame}[t,label=appA1]{A1 · One official yield series and two satellite indices, with incomplete departments left out}
-\small
-Yields and areas come from one release of the official departmental series, chosen by a fixed rule; overlapping releases are excluded, not reconciled.
-
-\medskip
-Rainfall is a monthly satellite-and-gauge product averaged over the official department boundaries and summed over December--February. Greenness is a quality-screened satellite NDVI averaged over all pixels in each department and over November--January. The harvest calendar comes from published crop reports.
-
-\medskip
-\NDeptExcluded{} departments are excluded for incomplete training data, leaving \NTrainObs{} training and \NObsAll{} test department-seasons.
-\back{data}
+\begin{frame}[label=appA1]{A1 · Triggers are pooled across departments, and budgets are equal only in training}
+\[
+z_{dc}=\frac{x_{dc}-\bar x_d}{s_d},\qquad L_{dc}=\max\{0,\,100\,(1-y_{dc}/y^{*}_{dc})\},\qquad U_{dc}=\max\{L_{dc}-P_{dc},\,0\}
+\]
+\say{\textbf{Trigger.} The lowest third of pooled training values: $z\leq\RainThrZ$ for \Rain{} and $z\leq\NDVIThrZ$ for \NDVIc. The design document does not say whether to pool; the first stored complete run already does.}
+\say{\textbf{Budget.} A fixed target of \Budget{} units on average in training, at most \MaxPayComb{} per payout; only the payout scales are calibrated. Nothing is recalibrated in evaluation, so realized payouts can differ.}
+\say{\textbf{Sample.} \NDeptIncluded{} of \NDeptCandidates{} departments, those with complete training data. The others are excluded, not imputed. The rainfall window overlaps the harvest and was not chosen on crop stages.}
+\say{\textbf{Reference yield $y^{*}$.} A linear trend by department, extrapolated. The 2008/09 drought, early in training, steepens it and makes later seasons look bad.}
+\back{method}
 \end{frame}
 
-\begin{frame}[t,label=appA2]{A2 · Each index is scaled by its department's past and triggers on a pooled lower third}
-\small
-Each index is standardized by department with the training mean and standard deviation. It triggers at or below the training $\TriggerQuantile$ quantile pooled across departments (\Rain{} $z \leq \RainThrZ$, \NDVIc{} $z \leq \NDVIThrZ$).
-
-\medskip
-The scaling constant makes the training mean payout \Budget; it equals \ScaleCommon{} for all three contracts, with a maximum payout of \MaxPayComb. Loss is $L = \max\{0,\,100(1 - y/y^{*})\}$, with $y^{*}$ the department linear trend fitted on training seasons, and unpaid loss is $U = \max\{L - P, 0\}$.
-
-\medskip
-Each payout scale is set so that the contract would have paid the fixed budget in the past seasons, so the contracts compete on equal budgets.
-\back{design}
-\end{frame}
-
-\begin{frame}[t,label=appA3]{A3 · \Comb{} leads on unpaid loss, \NDVIc{} on the tail share and on avoiding payouts without loss}
+\begin{frame}[label=appA2]{A2 · \Comb{} leaves the least uncovered with and without \WorstSeason, but that is not a robustness test}
 \centering\small
-\input{../paper/tables/slides_bad.tex}
-\slnote{Simple means over \NObsBad{} department-seasons. \Comb{} also has the largest cut in average squared loss (\RedSqBadComb\%). Weighted by harvested area, unpaid loss is \UncovWBadRain{} (\Rain), \UncovWBadNDVI{} (\NDVIc) and \UncovWBadComb{} (\Comb).}
-\back{main}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{\NBadSeasons{} bad seasons} & \multicolumn{3}{c}{Without \WorstSeason} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Mean & Uncovered & Severe loss & Mean & Uncovered & Severe loss \\
+Contract & payout & loss & uncovered (\%) & payout & loss & uncovered (\%) \\
+\midrule
+No cover & \PayBadNone & \UncovBadNone & \TailShareBadNone & \PayBadExclNone & \UncovBadExclNone & \TailShareBadExclNone \\
+\Rain & \PayBadRain & \UncovBadRain & \TailShareBadRain & \PayBadExclRain & \UncovBadExclRain & \TailShareBadExclRain \\
+\NDVIc & \PayBadNDVI & \UncovBadNDVI & \TailShareBadNDVI & \PayBadExclNDVI & \UncovBadExclNDVI & \TailShareBadExclNDVI \\
+\Comb & \PayBadComb & \UncovBadComb & \TailShareBadComb & \PayBadExclComb & \UncovBadExclComb & \TailShareBadExclComb \\
+\bottomrule
+\end{tabular}
+\src{\% of the sum insured; simple means over department-seasons. All contracts pay the same in \WorstSeason, so dropping it cannot change the ranking. \Rain{} also paid the most, so its lower uncovered loss than \NDVIc{} coincides with larger payouts. Severe: at least \TailThreshold\%.}
+\back{rank}
 \end{frame}
 
-\begin{frame}[t,label=appA4]{A4 · Two bad seasons inherit an earlier season's yield map; the marked season gives the rest}
-\small
-\AllocSeasonA{} yields are the \ChainAnchorA{} ones, a past season used to set the rules, times almost one factor, and \AllocSeasonB{} yields are the \EvalCensusSeason{} ones times almost one factor. \FlagOneSeasonList, whose figures carry an unexplained mark ``(1)'', gives the rest of the lead over \Rain, and the census season \EvalCensusSeason{} gives nothing because all contracts pay the same there.
+\begin{frame}[label=appA3]{A3 · For severe losses no contract is clearly better, and all of them also pay without a loss}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Bad seasons & \Rain & \NDVIc & \Comb \\
+\midrule
+Severe loss uncovered (\%) & \TailShareBadRain & \TailShareBadNDVI & \TailShareBadComb \\
+\quad with losses rounded to one decimal & \TailShareBadRoundRain & \TailShareBadRoundNDVI & \TailShareBadRoundComb \\
+Severe losses left entirely unpaid (of \NTailBad) & \NTailUnpaidBadRain & \NTailUnpaidBadNDVI & \NTailUnpaidBadComb \\
+\midrule
+Payouts where there was no loss (of \NZeroLossBad) & \NPaidZeroLossBadRain & \NPaidZeroLossBadNDVI & \NPaidZeroLossBadComb \\
+\bottomrule
+\end{tabular}
+\src{Severe: at least \TailThreshold\%. One loss in \TailNearSeason{} is \TailNearLoss\%; rounding it into the group puts \Comb{} first. Over all evaluation seasons, payouts without a loss are \NPaidZeroLossAllRain, \NPaidZeroLossAllNDVI{} and \NPaidZeroLossAllComb{} of \NZeroLossAll. Department averages, not error rates of a real policy.}
+\back{rank}
+\end{frame}
 
-\medskip
-The publisher's 2013/14 summary says it splits figures across departments with 2008 farm-census weights, which would give such a common factor.
-\back{marks}
+\begin{frame}[label=appA4]{A4 · \NBadSeasons{} of the \NEvalSeasons{} evaluation seasons are bad, and the contracts differ in \NContribSeasons{} of them}
+\centering\small
+\input{../paper/tables/seasons.tex}
+\src{\% of the sum insured, weighted by published harvested area; they differ from the simple means of the main slides.}
+\back{origin}
+\end{frame}
+
+\begin{frame}[label=appA5]{A5 · The common factors accumulate, so two bad seasons nearly repeat an earlier map of yields}
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+Relative range of yield ratios, \AllocSeasonA{} to \ChainAnchorA{} (\%) & \ChainYieldRangeA \\
+Relative range of yield ratios, \ChainEndB{} to \EvalCensusSeason{} (\%) & \ChainYieldRangeB \\
+Correlation of losses, \EvalCensusSeason{} and \AllocSeasonB & \LossCorrInherit \\
+Flagged changes with a tolerance of \TolPctOne\%, \TolPctTwo\% and \TolPctFive\% (of \NTransitionsYield) & \NCommonYieldTolOne, \NCommonYieldTolTwo{} and \NCommonYieldTolFive \\
+Changes with all ratios equal & \NExactYield \\
+\bottomrule
+\end{tabular}\par\bigskip
+\say{The publisher's 2013/14 summary says that the departmental breakdown uses weights from the 2008 census. That those weights produce the common factors is the author's reading.}
+\say{Losses are recomputed against each department's trend, so they are inherited only in part.}
+\src{Repeated maps: \EvalNoOwnList. No published description of the method after 2021/22 was found, only a note on the source of the 2024/25 figures.}
+\back{common}
 \end{frame}
 \backupend
 
