@@ -1,18 +1,12 @@
 # Paraguay climate and agriculture research
 
-> **Preliminary and exploratory research in progress** (v1.1.0, 2026-12-23). Results may change; projects move to their own repositories as they mature, as the climate and inflation line already has (Working Paper, linked below).
+**Preliminary and exploratory research in progress.** Results are retrospective and descriptive, can change, and are not an official statistic of any institution.
 
-*The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.*
+The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.
 
-This repository holds three separate projects on weather, rivers and soybean in
-Paraguay, a small, open, partially dollarized economy whose output and exports
-depend heavily on rain-fed soybeans. They share a theme and some public data,
-but each has its own question, its own readers and its own result, and each can
-be read alone.
+## Main finding
 
-## The three projects
-
-### [10 — Drought, heat and departmental soybean yields](projects/10-soybean-drought-yield/)
+### [10 — Drought, Heat and Soybean Yields in Paraguay: What the Departmental Data Can and Cannot Show](projects/10-soybean-drought-yield/)
 
 - **Question.** How strongly are drought and extreme heat in the main soybean
   season associated with yields across departments, and does that association,
@@ -33,7 +27,7 @@ be read alone.
   [slides](projects/10-soybean-drought-yield/slides/slides.pdf) ·
   [project README](projects/10-soybean-drought-yield/)
 
-### [42 — Rain, vegetation, or both? Index insurance for Paraguayan soybean](projects/42-agri-index-insurance/)
+### [42 — Rain, Vegetation, or Both? What a Backtest of Parametric Index Contracts Can Distinguish for Paraguayan Soybean](projects/42-agri-index-insurance/)
 
 - **Question.** With an equal training budget, does a parametric contract
   triggered by rainfall, by satellite-measured vegetation, or by both leave
@@ -52,7 +46,7 @@ be read alone.
   [slides](projects/42-agri-index-insurance/slides/slides.pdf) ·
   [project README](projects/42-agri-index-insurance/)
 
-### [43 — Drought or low river? Soybean harvests and the Paraguay River since 1981](projects/43-drought-low-river/)
+### [43 — Drought or Low River? Soybean Harvests and the Paraguay River since 1981](projects/43-drought-low-river/)
 
 - **Question.** How often have severe droughts and low-river spells coincided,
   and in those years did the soybean harvest disappear or only wait?
@@ -70,13 +64,23 @@ be read alone.
   [slides](projects/43-drought-low-river/slides/slides.pdf) ·
   [project README](projects/43-drought-low-river/)
 
+## What it does
+
+Version 1.1.0 (23 December 2026); what changed is in [`CHANGELOG.md`](CHANGELOG.md).
+
+This repository holds three separate projects on weather, rivers and soybean in
+Paraguay, a small, open, partially dollarized economy whose output and exports
+depend heavily on rain-fed soybeans. They share a theme and some public data,
+but each has its own question, its own readers and its own result, and each can
+be read alone. Projects move to their own repositories as they mature, as the climate and inflation line already has (Working Paper, linked below).
+
 ## What is in the repository
 
 | Project | Status | In this repository |
 |---|---|---|
-| 10 — Drought, heat and yields | preliminary, in progress | code, input filters, results, Research Brief and slides, Spanish research record |
-| 42 — Index insurance | preliminary, in progress | code, input filters, results, Research Brief and slides, tests on synthetic data, a validation of the yield series |
-| 43 — Drought or low river | preliminary, descriptive | derived outputs, R scripts of the exploration, Research Brief and slides |
+| 10 — Drought, heat and yields | research brief (preliminary, in progress) | code, input filters, results, Research Brief and slides, Spanish research record |
+| 42 — Index insurance | research brief (preliminary, in progress) | code, input filters, results, Research Brief and slides, tests on synthetic data, a validation of the yield series |
+| 43 — Drought or low river | research brief (preliminary, descriptive) | derived outputs, R scripts of the exploration, Research Brief and slides |
 
 Related lines of work, not in this repository:
 
@@ -98,27 +102,6 @@ The wider agenda is described in
 Project 42 was first released as its own repository,
 [paraguay-agri-index-insurance](https://github.com/Juan-Gonzalez-M/paraguay-agri-index-insurance),
 where its v1.0.0 remains; it has lived here since 2026-11-29.
-
-## Data
-
-- Every input was published by its source; licence status is recorded per
-  source in [DATA_SOURCES.md](DATA_SOURCES.md) ("not verified" where the terms
-  could not be confirmed, as for the INE boundaries and the river levels; the
-  MAG data are public information licensed for redistribution with attribution
-  by Decree 4064/2015).
-- Reproduction starts from the published derived files, which projects 10 and
-  42 fix by SHA-256 in their `data/MANIFEST.csv`. An audit of those files from
-  the original sources has a narrower scope with this release, because some
-  requests, geometry, weights and code are not included (listed in
-  [DATA_SOURCES.md](DATA_SOURCES.md)).
-- Raw files and rasters are not redistributed, and neither are the daily or
-  monthly river levels of project 43. Projects 10 and 42 ship small row filters
-  of department-level files; each keeps its own self-contained copy of the
-  inputs it uses, including the MAG yields that both use.
-- Validation is by the author: for project 10 a computational
-  re-implementation in Python of its aggregate out-of-sample metrics, and for
-  project 42 an independent Python re-computation of its contracts, payouts,
-  losses and headline metrics, plus `testthat` tests on synthetic data.
 
 ## Reproduce
 
@@ -155,6 +138,27 @@ everything else is rebuilt.
 a project without rebuilding it. `bash tests/check_public_safety.sh` runs the
 pre-publication safety check of the whole repository. Full requirements and
 outputs are in each project README.
+
+## Data
+
+- Every input was published by its source; licence status is recorded per
+  source in [DATA_SOURCES.md](DATA_SOURCES.md) ("not verified" where the terms
+  could not be confirmed, as for the INE boundaries and the river levels; the
+  MAG data are public information licensed for redistribution with attribution
+  by Decree 4064/2015).
+- Reproduction starts from the published derived files, which projects 10 and
+  42 fix by SHA-256 in their `data/MANIFEST.csv`. An audit of those files from
+  the original sources has a narrower scope with this release, because some
+  requests, geometry, weights and code are not included (listed in
+  [DATA_SOURCES.md](DATA_SOURCES.md)).
+- Raw files and rasters are not redistributed, and neither are the daily or
+  monthly river levels of project 43. Projects 10 and 42 ship small row filters
+  of department-level files; each keeps its own self-contained copy of the
+  inputs it uses, including the MAG yields that both use.
+- Validation is by the author: for project 10 a computational
+  re-implementation in Python of its aggregate out-of-sample metrics, and for
+  project 42 an independent Python re-computation of its contracts, payouts,
+  losses and headline metrics, plus `testthat` tests on synthetic data.
 
 ## Repository structure
 
