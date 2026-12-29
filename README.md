@@ -74,12 +74,12 @@ depend heavily on rain-fed soybeans. They share a theme and some public data,
 but each has its own question, its own readers and its own result, and each can
 be read alone. Projects move to their own repositories as they mature, as the climate and inflation line already has (Working Paper, linked below).
 
-## What is in the repository
+### What is in the repository
 
 | Project | Status | In this repository |
 |---|---|---|
-| 10 — Drought, heat and yields | research brief (preliminary, in progress) | code, input filters, results, Research Brief and slides, Spanish research record |
-| 42 — Index insurance | research brief (preliminary, in progress) | code, input filters, results, Research Brief and slides, tests on synthetic data, a validation of the yield series |
+| 10 — Drought, heat and yields | research brief (preliminary) | code, input filters, results, Research Brief and slides, Spanish research record |
+| 42 — Index insurance | research brief (preliminary) | code, input filters, results, Research Brief and slides, tests on synthetic data, a validation of the yield series |
 | 43 — Drought or low river | research brief (preliminary, descriptive) | derived outputs, R scripts of the exploration, Research Brief and slides |
 
 Related lines of work, not in this repository:
