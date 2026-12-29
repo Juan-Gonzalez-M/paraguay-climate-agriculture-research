@@ -1,4 +1,4 @@
-# Rain, vegetation, or both? Index insurance for Paraguayan soybean
+# 42 — Rain, Vegetation, or Both? What a Backtest of Parametric Index Contracts Can Distinguish for Paraguayan Soybean
 
 > **Project 42 of [paraguay-climate-agriculture-research](../../): preliminary
 > research in progress.** Since 2026-11-29 this project lives in the theme

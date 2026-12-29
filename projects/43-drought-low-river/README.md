@@ -1,4 +1,4 @@
-# 43 — Drought or low river? Soybean harvests and the Paraguay River since 1981
+# 43 — Drought or Low River? Soybean Harvests and the Paraguay River since 1981
 
 > **Preliminary research in progress.** Descriptive; results may change.
 >

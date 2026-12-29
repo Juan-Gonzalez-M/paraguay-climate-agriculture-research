@@ -1,4 +1,4 @@
-# 10 — Drought, heat and departmental soybean yields: does the association hold out of sample?
+# 10 — Drought, Heat and Soybean Yields in Paraguay: What the Departmental Data Can and Cannot Show
 
 > **Preliminary research in progress.** Results may change.
 >
