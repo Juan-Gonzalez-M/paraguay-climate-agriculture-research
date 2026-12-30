@@ -72,36 +72,7 @@ This repository holds three separate projects on weather, rivers and soybean in
 Paraguay, a small, open, partially dollarized economy whose output and exports
 depend heavily on rain-fed soybeans. They share a theme and some public data,
 but each has its own question, its own readers and its own result, and each can
-be read alone. Projects move to their own repositories as they mature, as the climate and inflation line already has (Working Paper, linked below).
-
-### What is in the repository
-
-| Project | Status | In this repository |
-|---|---|---|
-| 10 — Drought, heat and yields | research brief (preliminary) | code, input filters, results, Research Brief and slides, Spanish research record |
-| 42 — Index insurance | research brief (preliminary) | code, input filters, results, Research Brief and slides, tests on synthetic data, a validation of the yield series |
-| 43 — Drought or low river | research brief (preliminary, descriptive) | derived outputs, R scripts of the exploration, Research Brief and slides |
-
-Related lines of work, not in this repository:
-
-- **Climate and inflation risk.** Working Paper in its own repository,
-  [paraguay-climate-inflation](https://github.com/Juan-Gonzalez-M/paraguay-climate-inflation),
-  with its code and replication.
-- **ENSO, climate and economic activity.** In progress, description only: local
-  projections of activity and departmental yields on ENSO phase, with HAC
-  inference and permutation-based corrections, and a probabilistic evaluation
-  of published ENSO forecast probabilities.
-- **River levels, hydropower and activity.** In progress, description only:
-  descriptive associations, with multiple-testing control, between river levels
-  and flows, hydroelectric generation and quarterly output. No causal claim is
-  made. It is separate from project 43, which looks at soybean only.
-
-The wider agenda is described in
-[paraguay-research-agenda](https://github.com/Juan-Gonzalez-M/paraguay-research-agenda).
-
-Project 42 was first released as its own repository,
-[paraguay-agri-index-insurance](https://github.com/Juan-Gonzalez-M/paraguay-agri-index-insurance),
-where its v1.0.0 remains; it has lived here since 2026-11-29.
+be read alone. Projects move to their own repositories as they mature, as the climate and inflation line already has (Working Paper, [paraguay-climate-inflation](https://github.com/Juan-Gonzalez-M/paraguay-climate-inflation)). What each project includes, and related work kept elsewhere, are in [`docs/CONTENTS.md`](docs/CONTENTS.md).
 
 ## Reproduce
 
@@ -162,7 +133,7 @@ outputs are in each project README.
 
 ## Repository structure
 
-`projects/NN-slug/` one folder per project, each with `README.md`, `run_all.sh` (or `run_all.R`), `src/` code, `data/`, `paper/`, `slides/` and `docs/`, plus `results/` (projects 10 and 42) and `tests/` and `validation/` (project 42) · `tests/` repository-wide pre-publication safety check · `run_all.sh` entry point that delegates to a project · `DATA_SOURCES.md` · `CHANGELOG.md` · `CITATION.cff` · `LICENSE`.
+`projects/NN-slug/` one folder per project, each with `README.md`, `run_all.sh` (or `run_all.R`), `src/` code, `data/`, `paper/`, `slides/` and `docs/`, plus `results/` (projects 10 and 42) and `tests/` and `validation/` (project 42) · `tests/` repository-wide pre-publication safety check · `run_all.sh` entry point that delegates to a project · `docs/` contents and related work · `DATA_SOURCES.md` · `CHANGELOG.md` · `CITATION.cff` · `LICENSE`.
 
 ## Citation and licence
 
