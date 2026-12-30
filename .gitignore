@@ -8,3 +8,8 @@ projects/*/results/_runs/
 .venv/
 projects/43-drought-low-river/datos/
 projects/43-drought-low-river/salidas/
+
+# Data that stay out of Git: large or not redistributable, and restricted
+**/data/external/
+**/data/restricted/*
+!**/data/restricted/README.md
